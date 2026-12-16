@@ -14,7 +14,10 @@ const colors = ['#7aa5ff', '#4cc38a', '#b5cc45', '#35c2b4', '#e8b04a']
     <div class="works">
       <RouterLink v-for="(w, i) in works" :key="w.id" :to="`/work/${w.slug}`" class="work" :style="{ '--c': colors[i % colors.length] }">
         <p class="label edge flex justify-between gap-4 py-3 text-dim"><span>{{ w.client }}</span><span>{{ w.year }}</span></p>
-        <WorkCover :images="w.images" />
+        <div class="relative">
+          <span v-if="w.wip" class="wip label absolute bottom-4 left-4 z-10">{{ t('wip') }}</span>
+          <WorkCover :images="w.images" />
+        </div>
         <div class="edge pt-7 pb-8">
           <h3 class="title text-3xl">{{ pick(w, 'title') }}</h3>
           <p v-if="pick(w, 'result')" class="mt-3 max-w-xl text-dim">{{ pick(w, 'result') }}</p>

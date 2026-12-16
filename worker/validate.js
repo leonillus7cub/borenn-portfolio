@@ -65,6 +65,7 @@ export function cleanWork(b) {
     link: link(b.link, 'Link'),
     stack: JSON.stringify((b.stack || []).slice(0, 15).map((s) => text(s, 40, 'Technology')).filter(Boolean)),
     images: JSON.stringify((b.images || []).slice(0, 12).map(image)),
+    wip: b.wip ? 1 : 0,
     published: b.published ? 1 : 0,
   }
 }

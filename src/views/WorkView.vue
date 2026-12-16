@@ -29,6 +29,7 @@ watchEffect(() => {
     <div class="edge py-14 md:py-20">
       <RouterLink to="/#work" class="label textlink text-dim">{{ t('back') }}</RouterLink>
       <h1 class="title mt-7 text-[clamp(2.4rem,6.4vw,5.25rem)]">{{ pick(work, 'title') }}</h1>
+      <p v-if="work.wip" class="wip label mt-7">{{ t('wip') }}</p>
     </div>
     <div class="grid border-y border-line lg:grid-cols-2">
       <div class="edge py-10 md:py-14">

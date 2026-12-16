@@ -17,6 +17,7 @@ const words = {
   visit: ['Visit the site', 'ចូលមើលគេហទំព័រ'],
   back: ['All work', 'ស្នាដៃទាំងអស់'],
   builtWith: ['Built with', 'បង្កើតដោយ'],
+  wip: ['Under development', 'កំពុងអភិវឌ្ឍ'],
   next: ['Next project', 'គម្រោងបន្ទាប់'],
   aboutTitle: ['A bit about me', 'ស្គាល់ខ្ញុំបន្តិច'],
   contactTitle: ['Need something built? Message me', 'ចង់ធ្វើប្រព័ន្ធមែនទេ? ផ្ញើសារមកខ្ញុំ'],

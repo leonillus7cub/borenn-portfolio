@@ -17,7 +17,7 @@ const saving = ref(false)
 
 const blank = () =>
   isWork.value
-    ? { title_en: '', title_km: '', slug: '', client: '', year: String(new Date().getFullYear()), summary_en: '', summary_km: '', result_en: '', result_km: '', link: '', stack: [], images: [], published: 1 }
+    ? { title_en: '', title_km: '', slug: '', client: '', year: String(new Date().getFullYear()), summary_en: '', summary_km: '', result_en: '', result_km: '', link: '', stack: [], images: [], wip: 0, published: 1 }
     : { title_en: '', title_km: '', summary_en: '', summary_km: '', price_en: '', price_km: '', color: 'blue', published: 1 }
 
 async function save(row) {

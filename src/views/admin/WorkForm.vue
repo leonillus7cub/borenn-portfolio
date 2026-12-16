@@ -34,6 +34,9 @@ const submit = () =>
       <label class="a-field">Link to the live site <small>optional</small><input v-model="form.link" type="url" placeholder="https://" maxlength="300" /></label>
       <label class="a-field">Page address <small>leave empty to use the title</small><input v-model="form.slug" maxlength="80" /></label>
     </div>
+    <label class="flex min-h-11 w-fit cursor-pointer items-center gap-2">
+      <input type="checkbox" class="size-5 accent-accent" :checked="!!form.wip" @change="form.wip = $event.target.checked ? 1 : 0" />Under development <small class="text-dim">shows a label on the project</small>
+    </label>
     <FormActions v-model="form.published" :saving="saving" :uploading="uploading" @cancel="emit('cancel')" />
   </form>
 </template>

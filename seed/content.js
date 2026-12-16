@@ -79,6 +79,57 @@ export const services = [
 
 export const works = [
   {
+    title_en: 'Lumen Studio',
+    title_km: 'Lumen Studio',
+    client: 'Personal project',
+    year: '2026',
+    summary_en:
+      'A free design editor that runs in the browser, for posts, posters, slides and ID cards. Pick one of 35 templates, change the text and pictures, then download it as PNG, JPG, PDF or a short MP4 video.\n\nIt can also remove a photo’s background or make a small photo bigger. Both run on your own device, so the photo isn’t uploaded.',
+    summary_km:
+      'កម្មវិធីរចនាឥតគិតថ្លៃ ប្រើក្នុងកម្មវិធីរុករក សម្រាប់ធ្វើផុស ផ្ទាំងរូបភាព ស្លាយ និងកាតបុគ្គលិក។ ជ្រើសរើសគំរូមួយក្នុងចំណោម ៣៥ ប្តូរអក្សរ និងរូបភាព រួចទាញយកជា PNG, JPG, PDF ឬវីដេអូ MP4 ខ្លី។\n\nវាក៏អាចលុបផ្ទៃខាងក្រោយរូបថត ឬពង្រីករូបថតតូចឱ្យធំបានដែរ។ ការងារទាំងពីរនេះធ្វើនៅលើឧបករណ៍របស់អ្នកផ្ទាល់ ដូច្នេះរូបថតមិនត្រូវបានផ្ញើចេញទេ។',
+    result_en: 'It’s online and free. You can start designing without an account.',
+    result_km: 'មានលើអ៊ីនធឺណិត និងឥតគិតថ្លៃ។ អ្នកអាចចាប់ផ្តើមរចនាដោយមិនបាច់បង្កើតគណនី។',
+    link: 'https://lumen-studio-gamma-weld.vercel.app',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Konva'],
+    cover: img('lumen-cover', 'Lumen Studio editor with a weekend sale design', 1600, 900),
+    images: [img('lumen-1', 'Editor with templates on the left and a weekend sale design', 2000, 1125), img('lumen-2', 'Home page with design sizes and templates', 2000, 1125)],
+    published: true,
+  },
+  {
+    title_en: 'PhraseDock',
+    title_km: 'PhraseDock',
+    client: 'Personal project',
+    year: '2026',
+    summary_en:
+      'If you answer customers all day, you type the same replies again and again. PhraseDock keeps those replies in a small panel beside Telegram, WhatsApp or your browser. Click one and it goes into the chat.\n\nYou can save text and pictures, sort them into groups and use the F1 to F10 keys. Your replies stay on your own computer.',
+    summary_km:
+      'បើអ្នកឆ្លើយអតិថិជនពេញមួយថ្ងៃ អ្នកត្រូវវាយចម្លើយដដែលៗ។ PhraseDock រក្សាទុកចម្លើយទាំងនោះក្នុងផ្ទាំងតូចមួយ នៅក្បែរ Telegram, WhatsApp ឬកម្មវិធីរុករក។ ចុចលើចម្លើយមួយ វានឹងចូលទៅក្នុងការសន្ទនា។\n\nអ្នកអាចរក្សាទុកអក្សរ និងរូបភាព រៀបជាក្រុម និងប្រើគ្រាប់ចុច F1 ដល់ F10។ ចម្លើយរបស់អ្នកនៅលើកុំព្យូទ័ររបស់អ្នកផ្ទាល់។',
+    result_en: 'Free and open source, for Windows 10 and 11.',
+    result_km: 'ឥតគិតថ្លៃ និងបើកកូដជាសាធារណៈ សម្រាប់ Windows 10 និង 11។',
+    link: 'https://phrasedock.vercel.app',
+    stack: ['Electron', 'Vue', 'Vite', 'Tailwind CSS'],
+    cover: img('phrase-cover', 'PhraseDock panel with saved replies in front of its settings', 1600, 900),
+    images: [img('phrase-1', 'PhraseDock website with the reply panel', 2000, 1250), img('phrase-2', 'Settings for language, theme and sending', 1640, 1520)],
+    published: true,
+  },
+  {
+    title_en: 'Game for Team AI Agent',
+    title_km: 'ហ្គេមសម្រាប់ក្រុម AI Agent',
+    client: 'Personal project',
+    year: '2026',
+    summary_en:
+      'A pixel office where the staff are real AI agents and you are the owner. Tell Sokha, the project manager, what you want. Sokha writes a plan for Maly the designer, Dara the developer and Vanna the tester. Nobody starts until you approve it, and finished work comes back to you for a check.\n\nWhen there’s no work, they walk to the cafe or the garden. The salaries and company money are pretend.\n\nI’m still building this one, so some parts will change.',
+    summary_km:
+      'ការិយាល័យបែបភីកសែល ដែលបុគ្គលិកជា AI agent ពិតៗ ហើយអ្នកជាម្ចាស់ក្រុមហ៊ុន។ ប្រាប់ Sokha ជាអ្នកគ្រប់គ្រងគម្រោង នូវអ្វីដែលអ្នកចង់បាន។ Sokha សរសេរផែនការឱ្យ Maly ជាអ្នករចនា Dara ជាអ្នកសរសេរកូដ និង Vanna ជាអ្នកសាកល្បង។ គ្មាននរណាចាប់ផ្តើមទេ រហូតដល់អ្នកយល់ព្រម ហើយការងារដែលធ្វើរួចត្រូវត្រឡប់មកឱ្យអ្នកពិនិត្យ។\n\nពេលគ្មានការងារ ពួកគេដើរទៅហាងកាហ្វេ ឬសួនច្បារ។ ប្រាក់ខែ និងលុយក្រុមហ៊ុនក្នុងហ្គេមមិនមែនជាលុយពិតទេ។\n\nខ្ញុំកំពុងធ្វើវានៅឡើយ ដូច្នេះផ្នែកខ្លះនឹងផ្លាស់ប្តូរ។',
+    result_en: 'For the first test, the AI team planned, designed and built a small calculator.',
+    result_km: 'ក្នុងការសាកល្បងលើកដំបូង ក្រុម AI បានធ្វើផែនការ រចនា និងបង្កើតម៉ាស៊ីនគិតលេខតូចមួយ។',
+    stack: ['JavaScript', 'Node.js', 'SQLite', 'Claude Code', 'Ollama'],
+    cover: img('game-cover', 'Pixel office with four AI agents at their desks', 1600, 900),
+    images: [img('game-1', 'Main office with the team at their desks and a chat with Sokha', 2000, 1125), img('game-2', 'Sokha and Vanna taking a break in the garden', 1900, 1080), img('game-3', 'Staff page with each agent’s job and skills', 1360, 820)],
+    wip: true,
+    published: true,
+  },
+  {
     title_en: 'Room rental management',
     title_km: 'គ្រប់គ្រងការជួលបន្ទប់',
     client: 'A rental business in Battambang',
