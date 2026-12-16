@@ -1,5 +1,6 @@
 <script setup>
 import { pick, t } from '../lib/lang'
+import RollShutter from './RollShutter.vue'
 import WorkShots from './WorkShots.vue'
 
 defineProps({ works: { type: Array, required: true } })
@@ -19,7 +20,7 @@ defineProps({ works: { type: Array, required: true } })
           </RouterLink>
         </div>
         <RouterLink :to="`/work/${w.slug}`" tabindex="-1" aria-hidden="true">
-          <WorkShots :images="w.images" preview />
+          <RollShutter v-if="w.images.length"><WorkShots :images="w.images" preview /></RollShutter>
         </RouterLink>
       </article>
     </div>

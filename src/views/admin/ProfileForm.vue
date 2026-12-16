@@ -28,7 +28,7 @@ async function save() {
     <h1 class="text-2xl font-bold">Profile</h1>
     <section>
       <h2 class="font-semibold">Your photo</h2>
-      <p class="mb-3 text-[#52605c]">A tall photo on a very dark background blends into the top of your site.</p>
+      <p class="mb-3 text-[#52605c]">Use a PNG with the background removed, cropped at the waist. It stands in front of the sun rays.</p>
       <ImagePicker v-model="photos" v-model:busy="uploading" :max="1" />
     </section>
     <label class="a-field">Name<input v-model="form.name" required maxlength="80" /></label>

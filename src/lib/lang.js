@@ -33,6 +33,8 @@ const words = {
   retry: ['Try again', 'ព្យាយាមម្ដងទៀត'],
   notFound: ['This page does not exist', 'រកមិនឃើញទំព័រនេះទេ'],
   home: ['Go to the home page', 'ទៅទំព័រដើម'],
+  pauseMotion: ['Pause animation', 'ផ្អាកចលនា'],
+  playMotion: ['Play animation', 'បើកចលនា'],
   skip: ['Skip to content', 'រំលងទៅមាតិកា'],
 }
 

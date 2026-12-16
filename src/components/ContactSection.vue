@@ -3,6 +3,7 @@ import { reactive, ref } from 'vue'
 import { api } from '../lib/api'
 import { pick, t } from '../lib/lang'
 import { topic } from '../lib/site'
+import SunRays from './SunRays.vue'
 
 defineProps({ profile: { type: Object, required: true }, services: { type: Array, required: true } })
 
@@ -27,8 +28,9 @@ async function send() {
 </script>
 
 <template>
-  <section id="contact" class="bg-night text-white">
-    <div class="wrap grid gap-14 py-20 md:grid-cols-2 md:gap-20 md:py-28">
+  <section id="contact" class="contact relative overflow-hidden bg-night text-white">
+    <SunRays />
+    <div class="wrap relative grid gap-14 py-20 md:grid-cols-2 md:gap-20 md:py-28">
       <div>
         <h2 class="display text-5xl md:text-6xl">{{ t('contactTitle') }}</h2>
         <dl class="mt-10 space-y-5 text-lg">
@@ -69,11 +71,12 @@ async function send() {
         <button class="btn btn-yellow" :disabled="state === 'sending'">{{ state === 'sending' ? t('sending') : t('send') }}</button>
       </form>
     </div>
-    <footer class="wrap border-t border-white/15 py-7 text-white/70">{{ profile.name }}, {{ pick(profile, 'location') }}</footer>
+    <footer class="wrap relative border-t border-white/15 py-7 text-white/70">{{ profile.name }}, {{ pick(profile, 'location') }}</footer>
   </section>
 </template>
 
 <style scoped>
+.contact { --ray: #191926; --ray-x: 50%; --ray-y: 100%; }
 .field { display: block; }
 .field input, .field select, .field textarea { display: block; width: 100%; margin-top: 0.4rem; padding: 0.7rem 0.9rem; border: 1px solid #75758c; border-radius: 6px; background: #1c1c2a; color: #fff; }
 </style>

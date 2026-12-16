@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
-/* night: sampled from the portrait's own background, so the photo has no edge.
-   wall: pale mint of painted houses. The rest are shop sign paints. */
+/* wall: pale mint of painted houses. night: the street after dark.
+   The rest are shop sign paints. */
 @theme {
   --color-night: #11111b;
   --color-wall: #dfece8;
@@ -34,12 +34,15 @@
 
   .display { font-family: var(--font-display); font-weight: 800; line-height: 0.95; letter-spacing: -0.005em; text-wrap: balance; }
   /* Khmer stacks vowels above and below the line, so it needs more height. */
-  html[lang='km'] .display { font-family: var(--font-sign); font-weight: 400; line-height: 1.4; letter-spacing: 0; }
+  html[lang='km'] .display { font-family: var(--font-sign); font-weight: 400; line-height: 1.4 !important; /* text-5xl and friends set their own */ letter-spacing: 0; }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3rem; padding: 0.55rem 1.4rem; border-radius: 6px; font-weight: 650; transition: background-color 0.15s, color 0.15s; }
   .btn-yellow { background: var(--color-yellow); color: var(--color-night); }
   .btn-yellow:hover { background: #ffd95c; }
   .btn-yellow:disabled { opacity: 0.6; cursor: default; }
+
+  .btn-blue { background: var(--color-blue); color: #fff; }
+  .btn-blue:hover { background: #15337f; }
 
   .textlink { font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
   .textlink:hover { text-decoration-thickness: 4px; }
