@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { Pause, Play, Send } from '@lucide/vue'
 import { pick, t } from '../lib/lang'
 import { motionOn, onScrollFrame, toggleMotion } from '../lib/motion'
+import FloatingLogos from './FloatingLogos.vue'
 import HeroBackdrop from './HeroBackdrop.vue'
 
 const props = defineProps({ profile: { type: Object, required: true } })
@@ -32,6 +33,8 @@ onScrollFrame(({ y, height }) => {
     <p class="name" aria-hidden="true">
       <span ref="left">{{ words[0] }}</span><span ref="right">{{ words[1] }}</span>
     </p>
+
+    <FloatingLogos />
 
     <div class="figure" :class="!motionOn && 'still'">
       <div class="halo" aria-hidden="true"></div>
