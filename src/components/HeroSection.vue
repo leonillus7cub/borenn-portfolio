@@ -1,38 +1,42 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { Pause, Play, Send } from '@lucide/vue'
 import { pick, t } from '../lib/lang'
 import { motionOn, onScrollFrame, toggleMotion } from '../lib/motion'
-import SiteNav from './SiteNav.vue'
-import SunRays from './SunRays.vue'
+import OrbitLines from './OrbitLines.vue'
 
-defineProps({ profile: { type: Object, required: true } })
+const props = defineProps({ profile: { type: Object, required: true } })
 
-// The portrait leaves more slowly than the page, so it seems to stand behind the edge.
+// "Morm Borenn" becomes two words with the portrait standing between them.
+const words = computed(() => {
+  const [first, ...rest] = props.profile.name.split(' ')
+  return [first, rest.join(' ')]
+})
+const letters = computed(() => props.profile.name.replace(/\s/g, '').length)
+
+const left = ref(null)
+const right = ref(null)
 const portrait = ref(null)
 onScrollFrame(({ y, height }) => {
-  if (portrait.value && y < height * 1.5) portrait.value.style.transform = motionOn.value ? `translateY(${y * 0.22}px)` : ''
+  if (y > height * 1.5) return
+  const on = motionOn.value
+  left.value.style.transform = on ? `translateX(${-y * 0.22}px)` : ''
+  right.value.style.transform = on ? `translateX(${y * 0.22}px)` : ''
+  if (portrait.value) portrait.value.style.transform = on ? `translateY(${y * 0.12}px)` : ''
 })
 </script>
 
 <template>
-  <section class="hero on-light">
-    <SunRays />
-    <SiteNav class="relative z-20" />
-    <div class="wrap stage">
-      <div id="main" class="copy">
-        <h1 class="display headline">{{ pick(profile, 'headline') }}</h1>
-        <p class="mt-6 max-w-[32rem] text-lg font-medium">{{ pick(profile, 'intro') }}</p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-          <a v-if="profile.telegram" class="btn btn-blue" :href="`https://t.me/${profile.telegram}`" target="_blank" rel="noopener">
-            <Send :size="18" aria-hidden="true" />{{ t('telegramCta') }}
-          </a>
-          <a href="#work" class="textlink">{{ t('seeWork') }}</a>
-        </div>
-      </div>
-      <div v-if="profile.photo" ref="portrait" class="portrait">
+  <section id="main" class="hero edge" :style="{ '--letters': letters }">
+    <div class="backdrop" aria-hidden="true"><OrbitLines /></div>
+    <p class="name" aria-hidden="true">
+      <span ref="left">{{ words[0] }}</span><span ref="right">{{ words[1] }}</span>
+    </p>
+
+    <div class="figure">
+      <div ref="portrait" class="person">
         <img
-          :class="motionOn && 'rise'"
+          v-if="profile.photo"
           :src="`/images/${profile.photo.key}`"
           :alt="profile.photo.alt || profile.name"
           :width="profile.photo.width"
@@ -41,29 +45,61 @@ onScrollFrame(({ y, height }) => {
         />
       </div>
     </div>
+
+    <dl class="facts">
+      <div><dt class="label text-dim">{{ t('based') }}</dt><dd>{{ pick(profile, 'location') }}</dd></div>
+      <div v-if="profile.history[0]"><dt class="label text-dim">{{ t('now') }}</dt><dd>{{ pick(profile.history[0], 'role') }}</dd></div>
+      <div v-if="profile.phone"><dt class="label text-dim">{{ t('phone') }}</dt><dd><a class="textlink" :href="`tel:${profile.phone.replace(/\s/g, '')}`">{{ profile.phone }}</a></dd></div>
+    </dl>
+
+    <div class="pitch">
+      <h1 class="title pitch-title">{{ pick(profile, 'headline') }}</h1>
+      <p class="mt-5 text-dim">{{ pick(profile, 'intro') }}</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a v-if="profile.telegram" class="btn label" :href="`https://t.me/${profile.telegram}`" target="_blank" rel="noopener">
+          <Send :size="16" aria-hidden="true" />{{ t('telegramCta') }}
+        </a>
+        <a href="#work" class="btn btn-line label">{{ t('seeWork') }}</a>
+      </div>
+    </div>
+
     <button class="pause" :aria-label="t(motionOn ? 'pauseMotion' : 'playMotion')" :title="t(motionOn ? 'pauseMotion' : 'playMotion')" @click="toggleMotion">
-      <component :is="motionOn ? Pause : Play" :size="18" aria-hidden="true" />
+      <component :is="motionOn ? Pause : Play" :size="15" aria-hidden="true" />
     </button>
   </section>
 </template>
 
 <style scoped>
-.hero { --ray: #ffd954; --ray-x: min(79%, 50% + 370px); --ray-y: 42%; position: relative; display: flex; flex-direction: column; min-height: min(100svh, 58rem); overflow: hidden; background: var(--color-yellow); color: var(--color-night); }
-.stage { position: relative; z-index: 10; flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 2rem; }
-.copy { position: relative; z-index: 2; padding-block: 1rem 4.5rem; }
-.headline { font-size: clamp(3.4rem, 7.4vw, 6.9rem); color: var(--color-red); }
-html[lang='km'] .headline { font-size: clamp(2.2rem, 4.5vw, 4.1rem); }
-.portrait { align-self: end; justify-self: center; }
-.portrait img { display: block; width: auto; height: min(80svh, 46rem); max-width: none; }
-.rise { animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.25, 1) both; }
-@keyframes rise { from { transform: translateY(45%); } }
-.pause { position: absolute; z-index: 20; right: 1.25rem; bottom: 1.25rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 6px; background: var(--color-night); color: #fff; }
-.pause:hover { background: var(--color-blue); }
+.hero { --gap: 19vw; --stand: 42.5%; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1fr 24rem; align-items: end; gap: 2rem;
+  min-height: max(38rem, min(calc(100svh - var(--nav)), 56rem)); padding-bottom: 3rem; }
 
-@media (max-width: 859px) {
-  .hero { --ray-x: 50%; --ray-y: 76%; }
-  .stage { grid-template-columns: 1fr; gap: 1.75rem; align-content: space-between; }
-  .copy { padding-block: 1rem 0; }
-  .portrait img { width: min(82vw, 26rem); height: auto; }
+/* Letter width is about 0.93em at this stretch, so the name always fills the row. */
+.name { position: absolute; z-index: -1; inset: 13% var(--edge) auto; display: flex; justify-content: space-between; white-space: nowrap; text-transform: uppercase;
+  font-family: var(--font-display); font-stretch: 125%; font-weight: 760; line-height: 0.8; letter-spacing: -0.03em; font-size: calc((100vw - 2 * var(--edge) - var(--gap)) / (var(--letters) * 0.93)); }
+.name span { display: block; }
+
+.figure { position: absolute; z-index: -1; left: var(--stand); bottom: 0; height: 85%; aspect-ratio: 820 / 1028; translate: -50% 0; }
+.backdrop { position: absolute; z-index: -1; inset: 0; background: radial-gradient(42rem 34rem at var(--stand) 46%, #3d4452, transparent); mask-image: linear-gradient(#000 42%, transparent 68%); }
+.backdrop > :deep(.orbits) { position: absolute; left: var(--stand); top: 34%; width: 88rem; height: 88rem; margin: -44rem 0 0 -44rem; max-width: none; }
+.person, .person img { position: relative; height: 100%; width: 100%; }
+
+.facts { display: grid; gap: 1.1rem; max-width: 12.5rem; }
+.pitch-title { font-size: clamp(1.7rem, 2.5vw, 2.2rem); line-height: 1.12; }
+html[lang='km'] .pitch-title { font-size: clamp(1.45rem, 2vw, 1.8rem); }
+.pause { position: absolute; right: var(--edge); top: 1.25rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--color-line); background: var(--color-ground); color: var(--color-dim); }
+.pause:hover { color: var(--color-paper); border-color: #5c6068; }
+
+@media (max-width: 1023px) {
+  .hero { --gap: 4vw; --stand: 50%; display: block; min-height: 0; padding-block: 4.75rem 2.5rem; }
+  .name { position: relative; inset: auto; }
+  .backdrop { background: radial-gradient(22rem 24rem at 50% 32%, #3d4452, transparent); }
+  .backdrop > :deep(.orbits) { top: 30%; width: 50rem; height: 50rem; margin: -25rem 0 0 -25rem; }
+  .figure { position: relative; left: 50%; height: auto; width: min(80vw, 27rem); margin-top: -0.3rem; }
+  .figure::after { content: ''; position: absolute; inset: 70% -20% 0; background: linear-gradient(transparent, var(--color-ground)); }
+  .pitch { position: relative; margin-top: -4.5rem; }
+  .pitch-title { font-size: clamp(1.75rem, 7.2vw, 2.4rem); }
+  html[lang='km'] .pitch-title { font-size: clamp(1.45rem, 6vw, 2rem); }
+  .facts { display: none; } /* the same details are in the contact section */
+  .pause { top: 1rem; }
 }
 </style>

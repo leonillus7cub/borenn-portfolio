@@ -12,9 +12,9 @@
     "deploy": "vite build && wrangler deploy"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@fontsource-variable/kantumruy-pro": "^5.3.1",
-    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
-    "@fontsource/koulen": "^5.3.1",
     "@lucide/vue": "^1.93.0",
     "hono": "^5.0.3",
     "vue": "^3.5.47",

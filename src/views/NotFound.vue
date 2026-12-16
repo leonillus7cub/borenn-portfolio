@@ -3,10 +3,10 @@ import { t } from '../lib/lang'
 </script>
 
 <template>
-  <main class="grid min-h-screen place-items-center bg-night p-6 text-center text-white">
+  <main class="grid min-h-screen place-items-center p-6 text-center">
     <div>
-      <h1 class="display text-5xl">{{ t('notFound') }}</h1>
-      <RouterLink to="/" class="btn btn-yellow mt-7">{{ t('home') }}</RouterLink>
+      <h1 class="title title-xl">{{ t('notFound') }}</h1>
+      <RouterLink to="/" class="btn label mt-7">{{ t('home') }}</RouterLink>
     </div>
   </main>
 </template>

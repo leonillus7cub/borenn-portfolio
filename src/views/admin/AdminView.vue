@@ -72,7 +72,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="admin on-light min-h-screen">
+  <div class="admin min-h-screen">
     <LoginForm v-if="status === 'login'" @done="load" />
     <p v-else-if="status === 'loading'" class="p-10">Loading</p>
     <div v-else-if="status === 'error'" role="alert" class="p-10">
@@ -112,7 +112,7 @@ onMounted(() => {
 </template>
 
 <style>
-.admin { background: #f4f7f6; }
+.admin { background: #f4f6f7; color: var(--color-ink); }
 .a-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 6px; border: 1px solid #8b9b96; background: #fff; font-weight: 600; }
 .a-btn:hover { border-color: var(--color-ink); }
 .a-btn:disabled { opacity: 0.4; cursor: default; }
