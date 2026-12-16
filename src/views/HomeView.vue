@@ -1,0 +1,37 @@
+<script setup>
+import { nextTick, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+import { loadSite, site } from '../lib/site'
+import { t } from '../lib/lang'
+import AboutSection from '../components/AboutSection.vue'
+import ContactSection from '../components/ContactSection.vue'
+import HeroSection from '../components/HeroSection.vue'
+import LoadGate from '../components/LoadGate.vue'
+import ServicesSection from '../components/ServicesSection.vue'
+import WorkSection from '../components/WorkSection.vue'
+
+const route = useRoute()
+onMounted(async () => {
+  document.title = 'Morm Borenn, full-stack developer in Battambang'
+  if (site.value) return
+  await loadSite()
+  await nextTick()
+  // The section did not exist yet when the page opened at /#work.
+  if (route.hash) document.getElementById(route.hash.slice(1))?.scrollIntoView()
+})
+</script>
+
+<template>
+  <main v-if="site?.profile">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-yellow focus:p-3 focus:text-night">{{ t('skip') }}</a>
+    <HeroSection :profile="site.profile" />
+    <ServicesSection :services="site.services" />
+    <WorkSection :works="site.works" />
+    <AboutSection :profile="site.profile" />
+    <ContactSection :profile="site.profile" :services="site.services" />
+  </main>
+  <div v-else-if="site" class="grid min-h-screen place-items-center bg-night p-6 text-center text-white">
+    <p>This site is empty. <RouterLink class="textlink" to="/admin">Log in to add your profile</RouterLink></p>
+  </div>
+  <LoadGate v-else />
+</template>

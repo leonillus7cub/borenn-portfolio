@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "borenn-portfolio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/images/*"]
+  },
+  // Local dev uses its own copy on this computer. The real id is filled in
+  // when you run `npx wrangler d1 create borenn-portfolio`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "borenn-portfolio",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "borenn-portfolio-images" }]
+}

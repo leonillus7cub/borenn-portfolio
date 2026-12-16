@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+/* night: sampled from the portrait's own background, so the photo has no edge.
+   wall: pale mint of painted houses. The rest are shop sign paints. */
+@theme {
+  --color-night: #11111b;
+  --color-wall: #dfece8;
+  --color-wall-deep: #bcd5cd; /* the darker band painted along the bottom of a wall */
+  --color-ink: #16202b;
+  --color-blue: #1a3fa3;
+  --color-yellow: #ffc91f;
+  --color-red: #c4161c;
+  --color-green: #0b6b45;
+  --font-sans: 'Kantumruy Pro Variable', sans-serif;
+  --font-display: 'Sofia Sans Extra Condensed Variable', 'Koulen', sans-serif;
+  --font-sign: 'Koulen', 'Sofia Sans Extra Condensed Variable', sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { background: var(--color-wall); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.6; }
+  html[lang='km'] body { line-height: 1.85; }
+  :focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 3px; }
+  .on-light :focus-visible { outline-color: var(--color-blue); }
+  button, select { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+
+  .display { font-family: var(--font-display); font-weight: 800; line-height: 0.95; letter-spacing: -0.005em; text-wrap: balance; }
+  /* Khmer stacks vowels above and below the line, so it needs more height. */
+  html[lang='km'] .display { font-family: var(--font-sign); font-weight: 400; line-height: 1.4; letter-spacing: 0; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3rem; padding: 0.55rem 1.4rem; border-radius: 6px; font-weight: 650; transition: background-color 0.15s, color 0.15s; }
+  .btn-yellow { background: var(--color-yellow); color: var(--color-night); }
+  .btn-yellow:hover { background: #ffd95c; }
+  .btn-yellow:disabled { opacity: 0.6; cursor: default; }
+
+  .textlink { font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .textlink:hover { text-decoration-thickness: 4px; }
+
+  .shot { display: block; height: auto; background: #cfdfda; }
+  .shot-web { border-radius: 12px; }
+  .shot-phone { border-radius: 8% / 3.8%; }
+}

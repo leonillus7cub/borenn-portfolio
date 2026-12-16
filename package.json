@@ -1,0 +1,31 @@
+{
+  "name": "borenn-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "wrangler d1 migrations apply DB --local",
+    "dev": "vite --port 5180 --strictPort",
+    "build": "vite build",
+    "seed": "node scripts/seed.mjs",
+    "db:migrate:live": "wrangler d1 migrations apply DB --remote",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/kantumruy-pro": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
+    "@fontsource/koulen": "^5.3.1",
+    "@lucide/vue": "^1.93.0",
+    "hono": "^5.0.3",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4",
+    "wrangler": "^4.173.1"
+  }
+}
