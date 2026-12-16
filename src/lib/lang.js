@@ -54,3 +54,5 @@ export const t = (key) => words[key][lang.value === 'km' ? 1 : 0]
 // Reads title_en or title_km, and falls back to the other when one is empty.
 export const pick = (row, field) =>
   row[`${field}_${lang.value}`] || row[`${field}_en`] || row[`${field}_km`] || ''
+
+export const fullName = (profile) => (lang.value === 'km' && profile.name_km) || profile.name

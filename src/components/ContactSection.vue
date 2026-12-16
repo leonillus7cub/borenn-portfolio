@@ -1,7 +1,7 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { api } from '../lib/api'
-import { pick, t } from '../lib/lang'
+import { fullName, pick, t } from '../lib/lang'
 import { topic } from '../lib/site'
 import { social } from '../lib/social'
 import SectionBar from './SectionBar.vue'
@@ -78,7 +78,7 @@ async function send() {
         </form>
       </div>
     </div>
-    <footer class="label edge border-t border-line py-6 text-dim">{{ profile.name }}, {{ pick(profile, 'location') }}</footer>
+    <footer class="label edge border-t border-line py-6 text-dim">{{ fullName(profile) }}, {{ pick(profile, 'location') }}</footer>
   </section>
 </template>
 

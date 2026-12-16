@@ -9,7 +9,7 @@ const saving = ref(false)
 const uploading = ref(false)
 
 const form = reactive({
-  name: '', photo: null, headline_en: '', headline_km: '', intro_en: '', intro_km: '', about_en: '', about_km: '',
+  name: '', name_km: '', photo: null, headline_en: '', headline_km: '', intro_en: '', intro_km: '', about_en: '', about_km: '',
   location_en: '', location_km: '', email: '', phone: '', telegram: '', links: [], history: [],
   ...JSON.parse(JSON.stringify(profile.value ?? {})),
 })
@@ -31,8 +31,9 @@ async function save() {
       <p class="mb-3 text-dim">Use a PNG with the background removed, cropped at the waist. It stands between the two words of your name.</p>
       <ImagePicker v-model="photos" v-model:busy="uploading" :max="1" />
     </section>
-    <label class="a-field">Name<input v-model="form.name" required maxlength="80" /></label>
     <div class="a-pair">
+      <label class="a-field">English name<input v-model="form.name" required maxlength="80" /></label>
+      <label class="a-field">Khmer name <small>put a space between the two words</small><input v-model="form.name_km" lang="km" maxlength="80" /></label>
       <label class="a-field">English headline<input v-model="form.headline_en" maxlength="120" /></label>
       <label class="a-field">Khmer headline<input v-model="form.headline_km" lang="km" maxlength="120" /></label>
       <label class="a-field">English introduction<textarea v-model="form.intro_en" rows="4" maxlength="400"></textarea></label>

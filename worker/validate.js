@@ -71,6 +71,7 @@ export function cleanWork(b) {
 
 export function cleanProfile(b) {
   const out = { name: text(b.name, 80, 'Name', true), photo: b.photo ? image(b.photo) : null }
+  out.name_km = text(b.name_km, 80, 'Khmer name')
   const fields = { headline: 120, intro: 400, about: 1500, location: 120 }
   for (const [name, max] of Object.entries(fields)) {
     out[`${name}_en`] = text(b[`${name}_en`], max, `English ${name}`)

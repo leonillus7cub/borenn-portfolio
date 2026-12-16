@@ -1,19 +1,39 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onUnmounted, ref, watch } from 'vue'
 import { Pause, Play, Send } from '@lucide/vue'
-import { pick, t } from '../lib/lang'
+import { fullName, pick, t } from '../lib/lang'
 import { motionOn, onScrollFrame, toggleMotion } from '../lib/motion'
 import HeroBackdrop from './HeroBackdrop.vue'
 import SocialIcons from './SocialIcons.vue'
 
 const props = defineProps({ profile: { type: Object, required: true } })
 
+// When the language changes, the old name slides behind the portrait and the new one comes out.
+const shown = ref(fullName(props.profile))
+const swapping = ref(false)
+let timer
+watch(() => fullName(props.profile), (name) => {
+  clearTimeout(timer)
+  if (!motionOn.value) return void (shown.value = name)
+  swapping.value = true
+  timer = setTimeout(() => {
+    shown.value = name
+    swapping.value = false
+  }, 450)
+})
+onUnmounted(() => clearTimeout(timer))
+
 // "Morm Borenn" becomes two words with the portrait standing between them.
 const words = computed(() => {
-  const [first, ...rest] = props.profile.name.split(' ')
+  const [first, ...rest] = shown.value.split(' ')
   return [first, rest.join(' ')]
 })
-const letters = computed(() => props.profile.name.replace(/\s/g, '').length)
+// How many letters wide the name is. In Khmer, vowels and letters under a ្ stack up instead of taking space, so only count the base letters.
+const letters = computed(() => {
+  const name = shown.value
+  return name.match(/(?<!្)[ក-ឳ]/g)?.length ?? name.replace(/\s/g, '').length
+})
+const khmer = computed(() => /[ក-ឳ]/.test(shown.value))
 
 const left = ref(null)
 const right = ref(null)
@@ -28,9 +48,9 @@ onScrollFrame(({ y, height }) => {
 </script>
 
 <template>
-  <section id="main" class="hero edge" :style="{ '--letters': letters }">
+  <section id="main" class="hero edge" :class="khmer && 'hero-km'" :style="{ '--letters': letters }">
     <HeroBackdrop />
-    <p class="name" aria-hidden="true">
+    <p class="name" :class="swapping && 'swapping'" aria-hidden="true">
       <span ref="left">{{ words[0] }}</span><span ref="right">{{ words[1] }}</span>
     </p>
 
@@ -73,15 +93,24 @@ onScrollFrame(({ y, height }) => {
 </template>
 
 <style scoped>
-.hero { --gap: 19vw; --stand: 43.4%; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1fr 24rem; align-items: end; gap: 2rem;
-  min-height: max(38rem, min(calc(100svh - var(--nav)), 56rem)); padding-bottom: 3rem; }
+.hero { --gap: 19vw; --stand: 43.4%; --tall: max(38rem, min(calc(100svh - var(--nav)), 56rem)); position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1fr 24rem; align-items: end; gap: 2rem;
+  min-height: var(--tall); padding-bottom: 3rem; }
 
 /* Letter width is about 0.93em at this stretch, so the name always fills the row. */
 .name { position: absolute; z-index: -1; inset: 13% var(--edge) auto; display: flex; justify-content: space-between; white-space: nowrap; text-transform: uppercase;
   font-family: var(--font-display); font-stretch: 125%; font-weight: 760; line-height: 0.8; letter-spacing: -0.03em; font-size: calc((100vw - 2 * var(--edge) - var(--gap)) / (var(--letters) * 0.93)); }
-.name span { display: block; }
+/* The scroll effect uses transform, so the language change uses translate and the two can run together. */
+.name span { display: block; transition: translate 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease-out, filter 0.6s ease-out; }
+.name.swapping span { translate: 17vw; opacity: 0; filter: blur(14px); transition: translate 0.45s cubic-bezier(0.6, 0, 0.9, 0.4), opacity 0.4s ease-in 0.05s, filter 0.45s ease-in; }
+.name.swapping span:last-child { translate: -17vw; }
+/* Khmer is wider per letter and stacks marks above and below, so it gets its own size and a taller line. */
+/* A short Khmer name does not fill the row, so the words sit beside the head.
+   The head is about 0.27 of the hero height wide. Raise 0.43 for more space around it. */
+.hero-km { --head: calc(var(--tall) * 0.43); }
+.hero-km .name { inset: 3% 0 auto; display: grid; grid-template-columns: calc(var(--stand) - var(--head) / 2) 1fr; column-gap: var(--head); justify-items: start; font-weight: 700; line-height: 1.5; letter-spacing: 0; font-size: min(calc((100vw - 2 * var(--edge) - var(--gap)) / (var(--letters) * 0.6)), 15vw, 30svh); }
+.hero-km .name span:first-child { justify-self: end; }
 
-.figure { position: absolute; z-index: -1; left: var(--stand); bottom: 0; height: 85%; aspect-ratio: 1122 / 1372; translate: -50% 0; }
+.figure { position: absolute; z-index: -1; left: var(--stand); bottom: 0; height: 85%; aspect-ratio: 1122 / 1372; translate: -50% 0; transition: margin 0.75s cubic-bezier(0.16, 1, 0.3, 1); }
 .person, .person img { position: relative; height: 100%; width: 100%; }
 
 /* Backlight: a wide halo that breathes, and a tight glow that follows the outline of the photo. */
@@ -101,8 +130,11 @@ html[lang='km'] .pitch-title { font-size: clamp(1.45rem, 2vw, 1.8rem); }
 
 @media (max-width: 1023px) {
   .hero { --gap: 4vw; --stand: 50%; display: block; min-height: 0; padding-block: 4.75rem 2.5rem; }
-  .name { position: relative; inset: auto; }
+  .name, .hero-km .name { position: relative; inset: auto; }
+  .hero-km { --head: calc(min(80vw, 27rem) * 0.52); padding-top: 3.75rem; }
+  .hero-km .name { margin-inline: calc(-1 * var(--edge)); }
   .figure { position: relative; left: 50%; height: auto; width: min(80vw, 27rem); margin-top: -0.3rem; }
+  .hero-km .figure { margin-top: -28vw; } /* lifts the head between the two words; the negative margin of .person merges into this one */
   /* The padding leaves room for the glow, because a mask also cuts off what is outside the box. */
   .person { width: 160%; height: auto; margin: -15% -30% 0; padding: 15% 30% 0; mask-image: linear-gradient(#000 64%, transparent 97%); }
   .person img { height: auto; }
