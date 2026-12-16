@@ -88,11 +88,10 @@ onScrollFrame(({ y, height }) => {
 .halo { position: absolute; inset: -14% -38% -20%; background: radial-gradient(closest-side, rgb(0 92 255 / 0.75), rgb(0 70 235 / 0.34) 48%, transparent); animation: breathe 4s ease-in-out infinite alternate; }
 .still .halo, .still .person img { animation-play-state: paused; }
 @keyframes breathe { from { opacity: 0.7; transform: scale(0.96); } to { opacity: 1; transform: scale(1.05); } }
-/* The photo turns a little from side to side. The view point sits at the bottom edge, so that edge never lifts off the section.
-   Keep the angle small: past about 14deg you can see that the photo is flat. */
-.person { will-change: transform; perspective: 60rem; perspective-origin: 50% 100%; }
-.person img { filter: drop-shadow(0 0 10px rgb(0 104 255 / 0.85)) drop-shadow(0 0 38px rgb(0 84 255 / 0.7)); transform-origin: 50% 100%; will-change: transform; animation: turn 4.5s ease-in-out -2.25s infinite alternate; }
-@keyframes turn { from { transform: translateX(-0.9%) rotateY(-11deg); } to { transform: translateX(0.9%) rotateY(11deg); } }
+/* The photo grows and shrinks slowly from its bottom edge. It never goes above its normal size, so the head stays clear of the name. */
+.person { will-change: transform; }
+.person img { filter: drop-shadow(0 0 10px rgb(0 104 255 / 0.85)) drop-shadow(0 0 38px rgb(0 84 255 / 0.7)); transform-origin: 50% 100%; will-change: transform; animation: grow 6s ease-in-out infinite alternate; }
+@keyframes grow { from { transform: scale(0.95); } to { transform: scale(1); } }
 
 .facts { display: grid; gap: 1.1rem; max-width: 12.5rem; }
 .pitch-title { font-size: clamp(1.7rem, 2.5vw, 2.2rem); line-height: 1.12; }
