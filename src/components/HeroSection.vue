@@ -86,10 +86,13 @@ onScrollFrame(({ y, height }) => {
 
 /* Backlight: a wide halo that breathes, and a tight glow that follows the outline of the photo. */
 .halo { position: absolute; inset: -14% -38% -20%; background: radial-gradient(closest-side, rgb(0 92 255 / 0.75), rgb(0 70 235 / 0.34) 48%, transparent); animation: breathe 4s ease-in-out infinite alternate; }
-.still .halo { animation-play-state: paused; }
+.still .halo, .still .person img { animation-play-state: paused; }
 @keyframes breathe { from { opacity: 0.7; transform: scale(0.96); } to { opacity: 1; transform: scale(1.05); } }
-.person { will-change: transform; }
-.person img { filter: drop-shadow(0 0 10px rgb(0 104 255 / 0.85)) drop-shadow(0 0 38px rgb(0 84 255 / 0.7)); }
+/* The photo turns a little from side to side. The view point sits at the bottom edge, so that edge never lifts off the section.
+   Keep the angle small: past about 14deg you can see that the photo is flat. */
+.person { will-change: transform; perspective: 60rem; perspective-origin: 50% 100%; }
+.person img { filter: drop-shadow(0 0 10px rgb(0 104 255 / 0.85)) drop-shadow(0 0 38px rgb(0 84 255 / 0.7)); transform-origin: 50% 100%; will-change: transform; animation: turn 4.5s ease-in-out -2.25s infinite alternate; }
+@keyframes turn { from { transform: translateX(-0.9%) rotateY(-11deg); } to { transform: translateX(0.9%) rotateY(11deg); } }
 
 .facts { display: grid; gap: 1.1rem; max-width: 12.5rem; }
 .pitch-title { font-size: clamp(1.7rem, 2.5vw, 2.2rem); line-height: 1.12; }
