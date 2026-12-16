@@ -10,7 +10,7 @@ const uploading = ref(false)
 
 const form = reactive({
   name: '', photo: null, headline_en: '', headline_km: '', intro_en: '', intro_km: '', about_en: '', about_km: '',
-  location_en: '', location_km: '', email: '', phone: '', telegram: '', history: [],
+  location_en: '', location_km: '', email: '', phone: '', telegram: '', links: [], history: [],
   ...JSON.parse(JSON.stringify(profile.value ?? {})),
 })
 const photos = computed({ get: () => (form.photo ? [form.photo] : []), set: (list) => (form.photo = list[0] ?? null) })
@@ -45,6 +45,15 @@ async function save() {
       <label class="a-field">Phone<input v-model="form.phone" type="tel" maxlength="40" /></label>
       <label class="a-field">Email<input v-model="form.email" type="email" maxlength="120" /></label>
     </div>
+    <section class="space-y-3">
+      <h2 class="font-semibold">Social media</h2>
+      <p class="text-[#52605c]">Paste the full link to your page, like https://www.facebook.com/yourname. The site shows the right name for it.</p>
+      <div v-for="(_, i) in form.links" :key="i" class="flex gap-2">
+        <input v-model="form.links[i]" class="min-w-0 flex-1 rounded-md border border-[#8b9b96] bg-white px-3 py-2.5" type="url" maxlength="300" :aria-label="`Social media link ${i + 1}`" />
+        <button type="button" class="a-btn" :aria-label="`Remove social media link ${i + 1}`" @click="form.links.splice(i, 1)"><Trash2 :size="18" aria-hidden="true" /></button>
+      </div>
+      <button v-if="form.links.length < 8" type="button" class="a-btn" @click="form.links.push('')"><Plus :size="18" aria-hidden="true" />Add a link</button>
+    </section>
     <section class="space-y-4">
       <h2 class="font-semibold">Jobs and education</h2>
       <div v-for="(h, i) in form.history" :key="i" class="rounded-md bg-white p-4">

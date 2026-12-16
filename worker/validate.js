@@ -16,6 +16,13 @@ function link(value, label) {
   return out
 }
 
+// web.facebook.com and m.facebook.com are special versions of the site. www works everywhere.
+function socialLink(value) {
+  const out = link(value, 'Social media link')
+  if (out && !URL.canParse(out)) throw new Invalid('One of the social media links is not a valid address.')
+  return out.replace(/^https?:\/\/(web|m)\.facebook\.com/i, 'https://www.facebook.com')
+}
+
 function image(value) {
   const key = String(value?.key ?? '')
   if (!/^[a-f0-9-]{36}\.(webp|jpg|png)$/.test(key)) throw new Invalid('One of the images is not valid.')
@@ -73,6 +80,7 @@ export function cleanProfile(b) {
   out.phone = text(b.phone, 40, 'Phone')
   out.telegram = text(b.telegram, 60, 'Telegram').replace(/^@|^https?:\/\/t\.me\//, '')
   if (out.telegram && !/^\w{3,40}$/.test(out.telegram)) throw new Invalid('Telegram should be a username, like benn369.')
+  out.links = (b.links || []).map(socialLink).filter(Boolean).slice(0, 8)
   out.history = (b.history || []).slice(0, 12).map((h) => ({
     years: text(h.years, 40, 'Years'),
     place: text(h.place, 120, 'Place'),

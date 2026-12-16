@@ -3,6 +3,7 @@ import { reactive, ref } from 'vue'
 import { api } from '../lib/api'
 import { pick, t } from '../lib/lang'
 import { topic } from '../lib/site'
+import { social } from '../lib/social'
 import SectionBar from './SectionBar.vue'
 
 defineProps({ profile: { type: Object, required: true }, services: { type: Array, required: true } })
@@ -37,6 +38,10 @@ async function send() {
           <div v-if="profile.telegram" class="way edge">
             <dt class="label text-dim">{{ t('telegram') }}</dt>
             <dd><a class="textlink" :href="`https://t.me/${profile.telegram}`" target="_blank" rel="noopener">@{{ profile.telegram }}</a></dd>
+          </div>
+          <div v-for="s in (profile.links ?? []).map(social)" :key="s.url" class="way edge">
+            <dt class="label text-dim">{{ s.name }}</dt>
+            <dd><a class="textlink break-all" :href="s.url" target="_blank" rel="noopener">{{ s.handle }}</a></dd>
           </div>
           <div v-if="profile.phone" class="way edge">
             <dt class="label text-dim">{{ t('phone') }}</dt>

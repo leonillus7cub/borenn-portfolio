@@ -22,6 +22,7 @@ export const profile = {
   email: 'borennmorm@gmail.com',
   phone: '+855 96 822 5617',
   telegram: 'benn369',
+  links: ['https://www.facebook.com/mormborenn'],
   history: [
     { years: '2026 to now', place: 'Independent', role_en: 'Freelance full-stack developer', role_km: 'អ្នកអភិវឌ្ឍន៍ហ្វូលស្តាកឯករាជ្យ' },
     { years: '2025', place: 'Ambel Cash Loan', role_en: 'Mobile developer', role_km: 'អ្នកអភិវឌ្ឍន៍កម្មវិធីទូរស័ព្ទ' },
