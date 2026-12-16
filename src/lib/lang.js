@@ -37,6 +37,9 @@ const words = {
   home: ['Go to the home page', 'ទៅទំព័រដើម'],
   pauseMotion: ['Pause animation', 'ផ្អាកចលនា'],
   playMotion: ['Play animation', 'បើកចលនា'],
+  music: ['Music', 'តន្ត្រី'],
+  playMusic: ['Play music', 'ចាក់តន្ត្រី'],
+  stopMusic: ['Stop music', 'បិទតន្ត្រី'],
   skip: ['Skip to content', 'រំលងទៅមាតិកា'],
 }
 
