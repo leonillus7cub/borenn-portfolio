@@ -33,7 +33,8 @@ onScrollFrame(({ y, height }) => {
       <span ref="left">{{ words[0] }}</span><span ref="right">{{ words[1] }}</span>
     </p>
 
-    <div class="figure">
+    <div class="figure" :class="!motionOn && 'still'">
+      <div class="halo" aria-hidden="true"></div>
       <div ref="portrait" class="person">
         <img
           v-if="profile.photo"
@@ -81,6 +82,13 @@ onScrollFrame(({ y, height }) => {
 .figure { position: absolute; z-index: -1; left: var(--stand); bottom: 0; height: 85%; aspect-ratio: 1122 / 1372; translate: -50% 0; }
 .person, .person img { position: relative; height: 100%; width: 100%; }
 
+/* Backlight: a wide halo that breathes, and a tight glow that follows the outline of the photo. */
+.halo { position: absolute; inset: -14% -38% -20%; background: radial-gradient(closest-side, rgb(0 92 255 / 0.75), rgb(0 70 235 / 0.34) 48%, transparent); animation: breathe 4s ease-in-out infinite alternate; }
+.still .halo { animation-play-state: paused; }
+@keyframes breathe { from { opacity: 0.7; transform: scale(0.96); } to { opacity: 1; transform: scale(1.05); } }
+.person { will-change: transform; }
+.person img { filter: drop-shadow(0 0 10px rgb(0 104 255 / 0.85)) drop-shadow(0 0 38px rgb(0 84 255 / 0.7)); }
+
 .facts { display: grid; gap: 1.1rem; max-width: 12.5rem; }
 .pitch-title { font-size: clamp(1.7rem, 2.5vw, 2.2rem); line-height: 1.12; }
 html[lang='km'] .pitch-title { font-size: clamp(1.45rem, 2vw, 1.8rem); }
@@ -91,7 +99,9 @@ html[lang='km'] .pitch-title { font-size: clamp(1.45rem, 2vw, 1.8rem); }
   .hero { --gap: 4vw; --stand: 50%; display: block; min-height: 0; padding-block: 4.75rem 2.5rem; }
   .name { position: relative; inset: auto; }
   .figure { position: relative; left: 50%; height: auto; width: min(80vw, 27rem); margin-top: -0.3rem; }
-  .person { mask-image: linear-gradient(#000 62%, transparent 96%); }
+  /* The padding leaves room for the glow, because a mask also cuts off what is outside the box. */
+  .person { width: 160%; height: auto; margin: -15% -30% 0; padding: 15% 30% 0; mask-image: linear-gradient(#000 64%, transparent 97%); }
+  .person img { height: auto; }
   .pitch { position: relative; margin-top: -4.5rem; }
   .pitch-title { font-size: clamp(1.75rem, 7.2vw, 2.4rem); }
   html[lang='km'] .pitch-title { font-size: clamp(1.45rem, 6vw, 2rem); }

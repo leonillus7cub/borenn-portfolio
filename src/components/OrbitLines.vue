@@ -4,10 +4,10 @@ import { motionOn, onScrollFrame } from '../lib/motion'
 
 // Thin arcs that turn slowly around one centre, and a little faster while you scroll.
 const rings = [
-  { r: 190, dash: '24 76', color: '#7aa5ff', time: 55 },
-  { r: 285, dash: '15 85', color: '#3f6fe0', time: -80 },
-  { r: 390, dash: '19 81', color: '#8f86ff', time: 100 },
-  { r: 500, dash: '11 89', color: '#4fb3d9', time: -125 },
+  { r: 190, dash: '24 76', color: '#7aa5ff', time: 24 },
+  { r: 285, dash: '15 85', color: '#3f6fe0', time: -34 },
+  { r: 390, dash: '19 81', color: '#8f86ff', time: 44 },
+  { r: 500, dash: '11 89', color: '#4fb3d9', time: -56 },
 ]
 const svg = ref(null)
 onScrollFrame(({ y }) => {
