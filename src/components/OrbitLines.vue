@@ -2,11 +2,11 @@
 import { ref } from 'vue'
 import { motionOn, onScrollFrame } from '../lib/motion'
 
-// Thin arcs that turn slowly around one centre, and a little faster while you scroll.
+// Thin circles around one centre. The logos in OrbitLogos travel on the first three, and the last has an arc of its own.
 const rings = [
-  { r: 190, dash: '24 76', color: '#7aa5ff', time: 24 },
-  { r: 285, dash: '15 85', color: '#3f6fe0', time: -34 },
-  { r: 390, dash: '19 81', color: '#8f86ff', time: 44 },
+  { r: 190 },
+  { r: 285 },
+  { r: 390 },
   { r: 500, dash: '11 89', color: '#4fb3d9', time: -56 },
 ]
 const svg = ref(null)
@@ -19,7 +19,7 @@ onScrollFrame(({ y }) => {
   <svg ref="svg" class="orbits" :class="!motionOn && 'still'" viewBox="-510 -510 1020 1020" aria-hidden="true">
     <g v-for="ring in rings" :key="ring.r">
       <circle :r="ring.r" stroke="#2a3040" />
-      <circle :r="ring.r" :stroke="ring.color" :stroke-dasharray="ring.dash" pathLength="100" stroke-linecap="round" class="arc" :style="{ animationDuration: `${Math.abs(ring.time)}s`, animationDirection: ring.time < 0 ? 'reverse' : 'normal' }" />
+      <circle v-if="ring.dash" :r="ring.r" :stroke="ring.color" :stroke-dasharray="ring.dash" pathLength="100" stroke-linecap="round" class="arc" :style="{ animationDuration: `${Math.abs(ring.time)}s`, animationDirection: ring.time < 0 ? 'reverse' : 'normal' }" />
     </g>
   </svg>
 </template>

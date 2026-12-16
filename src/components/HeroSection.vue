@@ -96,6 +96,8 @@ onScrollFrame(({ y, height }) => {
 /* Letter width is about 0.93em at this stretch, so the name always fills the row. */
 .name { position: absolute; z-index: -1; inset: 13% var(--edge) auto; display: flex; justify-content: space-between; white-space: nowrap; text-transform: uppercase;
   font-family: var(--font-display); font-stretch: 125%; font-weight: 760; line-height: 0.8; letter-spacing: -0.03em; font-size: calc((100vw - 2 * var(--edge) - var(--gap)) / (var(--letters) * 0.93)); }
+/* Keeps the letters clear when a bright logo passes behind them. */
+.name { text-shadow: 0 0 1.4rem rgb(10 14 32 / 0.6); }
 /* The scroll effect uses transform, so the language change uses translate and the two can run together. */
 .name span { display: block; transition: translate 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease-out, filter 0.6s ease-out; }
 .name.swapping span { translate: 17vw; opacity: 0; filter: blur(14px); transition: translate 0.45s cubic-bezier(0.6, 0, 0.9, 0.4), opacity 0.4s ease-in 0.05s, filter 0.45s ease-in; }

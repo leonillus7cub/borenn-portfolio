@@ -2,10 +2,11 @@
 import { motionOn } from '../lib/motion'
 import GalaxyStars from './GalaxyStars.vue'
 import OrbitLines from './OrbitLines.vue'
+import OrbitLogos from './OrbitLogos.vue'
 import ShootingStar from './ShootingStar.vue'
 </script>
 
-<!-- Layers, back to front: soft light, floating stars, a turning galaxy, arcs and a shooting star.
+<!-- Layers, back to front: soft light, floating stars, a turning galaxy, arcs, logos that travel on the arcs, and a shooting star.
      Only `transform` is animated, so the browser can move them without repainting. -->
 <template>
   <div class="backdrop" :class="!motionOn && 'still'" aria-hidden="true">
@@ -18,6 +19,7 @@ import ShootingStar from './ShootingStar.vue'
       <GalaxyStars />
     </div>
     <div class="arcs"><OrbitLines /></div>
+    <div class="logos"><OrbitLogos /></div>
     <ShootingStar v-if="motionOn" />
   </div>
 </template>
@@ -48,10 +50,14 @@ import ShootingStar from './ShootingStar.vue'
 .arcs { position: absolute; inset: 0; mask-image: linear-gradient(#000 42%, transparent 68%); }
 .arcs > * { position: absolute; left: var(--stand); top: 34%; width: 88rem; height: 88rem; margin: -44rem 0 0 -44rem; max-width: none; }
 
+/* Logos fade out before they reach the text at the bottom right and bottom left. */
+.logos { position: absolute; inset: 0; mask-image: radial-gradient(30rem 21rem at calc(100% - 13rem) 78%, transparent 72%, #000), radial-gradient(19rem 15rem at 6rem 84%, transparent 70%, #000); mask-composite: intersect; }
+
 .still :deep(*) { animation-play-state: paused; }
 
 @media (max-width: 1023px) {
   .sky { mask-image: linear-gradient(#000 48%, rgb(0 0 0 / 0.22) 62%); }
+  .logos { mask-image: linear-gradient(#000 46%, transparent 58%); }
   .light { width: 34rem; height: 34rem; margin: -17rem 0 0 -17rem; }
   .arcs > * { top: 30%; width: 50rem; height: 50rem; margin: -25rem 0 0 -25rem; }
 }
