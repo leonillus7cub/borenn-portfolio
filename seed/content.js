@@ -34,10 +34,10 @@ export const profile = {
 
 export const services = [
   {
-    title_en: 'Shop and rental systems',
-    title_km: 'ប្រព័ន្ធគ្រប់គ្រងអាជីវកម្ម',
-    summary_en: 'Your stock, tenants, invoices and payments go in one system. I can connect it to Bakong and have it message you on Telegram.',
-    summary_km: 'ស្តុក អ្នកជួល វិក្កយបត្រ និងការបង់ប្រាក់ នៅក្នុងប្រព័ន្ធតែមួយ។ ខ្ញុំអាចភ្ជាប់វាជាមួយបាគង និងឱ្យវាផ្ញើសារទៅតេឡេក្រាមរបស់អ្នក។',
+    title_en: 'Shop and web systems',
+    title_km: 'ប្រព័ន្ធគ្រប់គ្រងហាង និងប្រព័ន្ធវេប',
+    summary_en: 'Tell me what wastes your time every day, like counting stock by hand or chasing late payments. I’ll build a complete system that fixes it and keeps your stock, tenants, invoices and payments in one place. I can connect it to Bakong and have it message you on Telegram.',
+    summary_km: 'ប្រាប់ខ្ញុំពីបញ្ហាដែលអ្នកជួបរាល់ថ្ងៃ ដូចជារាប់ស្តុកដោយដៃ ឬតាមទារប្រាក់ដែលបង់យឺត។ ខ្ញុំនឹងធ្វើប្រព័ន្ធពេញលេញដើម្បីដោះស្រាយវា ហើយទុកស្តុក អ្នកជួល វិក្កយបត្រ និងការបង់ប្រាក់នៅកន្លែងតែមួយ។ ខ្ញុំអាចភ្ជាប់វាជាមួយបាគង និងឱ្យវាផ្ញើសារទៅតេឡេក្រាមរបស់អ្នក។',
     color: 'blue',
     published: true,
   },
