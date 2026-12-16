@@ -7,24 +7,18 @@
   --color-paper: #f2f1ee;
   --color-dim: #a6a8ad;
   --color-accent: #7aa5ff;
-  /* used by the admin */
-  --color-night: #121316;
-  --color-ink: #1a1d22;
-  --color-wall: #e3e7ea;
-  --color-blue: #1f4fc4;
-  --color-red: #c0262c;
+  --color-red: #c0262c; /* admin: errors and delete */
   --font-sans: 'Kantumruy Pro Variable', sans-serif;
   --font-display: 'Archivo Variable', 'Kantumruy Pro Variable', sans-serif;
   --font-mono: 'Geist Mono Variable', 'Kantumruy Pro Variable', monospace;
 }
 
 @layer base {
-  :root { --nav: 3.25rem; --edge: clamp(1.25rem, 2.6vw, 2.5rem); }
+  :root { color-scheme: dark; --nav: 3.25rem; --edge: clamp(1.25rem, 2.6vw, 2.5rem); }
   html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) - 1px); }
   body { overflow-x: clip; background: var(--color-ground); color: var(--color-paper); font-family: var(--font-sans); line-height: 1.6; }
   html[lang='km'] body { line-height: 1.85; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-  .admin :focus-visible { outline-color: var(--color-blue); }
   button, select { cursor: pointer; }
   ::selection { background: var(--color-accent); color: var(--color-ground); }
   @media (prefers-reduced-motion: reduce) {

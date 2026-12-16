@@ -10,13 +10,13 @@ export const profile = {
   headline_en: 'I build software for small businesses.',
   headline_km: 'ខ្ញុំធ្វើប្រព័ន្ធសម្រាប់អាជីវកម្មខ្នាតតូច',
   intro_en:
-    'Hi, I’m Morm Borenn, a freelance full-stack developer in Battambang. I make management systems, mobile apps and websites. Once yours is live, I stay and look after it.',
+    'Hi, I’m Morm Borenn, a freelance full-stack developer in Battambang. I make management systems and websites. Once yours is live, I stay and look after it.',
   intro_km:
-    'សួស្តី ខ្ញុំឈ្មោះ ម៉ម បូរិន្ទ ជាអ្នកអភិវឌ្ឍន៍ហ្វូលស្តាកឯករាជ្យនៅបាត់ដំបង។ ខ្ញុំធ្វើប្រព័ន្ធគ្រប់គ្រង កម្មវិធីទូរស័ព្ទ និងគេហទំព័រ។ ពេលដាក់ឱ្យប្រើហើយ ខ្ញុំនៅតែជួយថែទាំបន្ត។',
+    'សួស្តី ខ្ញុំឈ្មោះ ម៉ម បូរិន្ទ ជាអ្នកអភិវឌ្ឍន៍ហ្វូលស្តាកឯករាជ្យនៅបាត់ដំបង។ ខ្ញុំធ្វើប្រព័ន្ធគ្រប់គ្រង និងគេហទំព័រ។ ពេលដាក់ឱ្យប្រើហើយ ខ្ញុំនៅតែជួយថែទាំបន្ត។',
   about_en:
-    'I studied IT at the National University of Battambang and finished in 2025. I’ve built apps for a microfinance company and a room rental business, plus some clients of my own. Three clients still work with me regularly.\n\nI can do the whole job myself, from the screens and the API to the database and the server. I mostly use Vue, Flutter, Node.js and MongoDB, and I run it all with Docker on Linux.\n\nI don’t like handing over code I don’t understand, so I find out why it works first. I also keep systems simple, so your staff can rely on them. If you don’t need a feature, I won’t add it. You can talk to me in Khmer or English.',
+    'I studied IT at the National University of Battambang and finished in 2025. I’ve built software for a microfinance company and a room rental business, plus some clients of my own. Three clients still work with me regularly.\n\nI can do the whole job myself, from the screens and the API to the database and the server. I mostly use Vue, Node.js and MongoDB, and I run it all with Docker on Linux.\n\nI don’t like handing over code I don’t understand, so I find out why it works first. I also keep systems simple, so your staff can rely on them. If you don’t need a feature, I won’t add it. You can talk to me in Khmer or English.',
   about_km:
-    'ខ្ញុំរៀនព័ត៌មានវិទ្យានៅសាកលវិទ្យាល័យជាតិបាត់ដំបង ហើយបញ្ចប់នៅឆ្នាំ ២០២៥។ ខ្ញុំធ្លាប់ធ្វើកម្មវិធីឱ្យក្រុមហ៊ុនមីក្រូហិរញ្ញវត្ថុ អាជីវកម្មជួលបន្ទប់ និងអតិថិជនផ្ទាល់ខ្លួន។ អតិថិជន ៣ នាក់នៅតែធ្វើការជាមួយខ្ញុំជាប្រចាំ។\n\nខ្ញុំអាចធ្វើការងារទាំងអស់ដោយខ្លួនឯង ចាប់ពីអេក្រង់ប្រើប្រាស់ និង API រហូតដល់មូលដ្ឋានទិន្នន័យ និងម៉ាស៊ីនមេ។ ភាគច្រើនខ្ញុំប្រើ Vue, Flutter, Node.js និង MongoDB ហើយដំណើរការដោយ Docker លើ Linux។\n\nខ្ញុំមិនចូលចិត្តប្រគល់កូដដែលខ្ញុំមិនយល់ទេ ដូច្នេះខ្ញុំរកឱ្យយល់សិន។ ខ្ញុំធ្វើប្រព័ន្ធឱ្យសាមញ្ញ ដើម្បីឱ្យបុគ្គលិករបស់អ្នកទុកចិត្តបាន។ មុខងារណាដែលអ្នកមិនត្រូវការ ខ្ញុំមិនថែមទេ។ អ្នកអាចនិយាយជាមួយខ្ញុំជាភាសាខ្មែរ ឬអង់គ្លេស។',
+    'ខ្ញុំរៀនព័ត៌មានវិទ្យានៅសាកលវិទ្យាល័យជាតិបាត់ដំបង ហើយបញ្ចប់នៅឆ្នាំ ២០២៥។ ខ្ញុំធ្លាប់ធ្វើកម្មវិធីឱ្យក្រុមហ៊ុនមីក្រូហិរញ្ញវត្ថុ អាជីវកម្មជួលបន្ទប់ និងអតិថិជនផ្ទាល់ខ្លួន។ អតិថិជន ៣ នាក់នៅតែធ្វើការជាមួយខ្ញុំជាប្រចាំ។\n\nខ្ញុំអាចធ្វើការងារទាំងអស់ដោយខ្លួនឯង ចាប់ពីអេក្រង់ប្រើប្រាស់ និង API រហូតដល់មូលដ្ឋានទិន្នន័យ និងម៉ាស៊ីនមេ។ ភាគច្រើនខ្ញុំប្រើ Vue, Node.js និង MongoDB ហើយដំណើរការដោយ Docker លើ Linux។\n\nខ្ញុំមិនចូលចិត្តប្រគល់កូដដែលខ្ញុំមិនយល់ទេ ដូច្នេះខ្ញុំរកឱ្យយល់សិន។ ខ្ញុំធ្វើប្រព័ន្ធឱ្យសាមញ្ញ ដើម្បីឱ្យបុគ្គលិករបស់អ្នកទុកចិត្តបាន។ មុខងារណាដែលអ្នកមិនត្រូវការ ខ្ញុំមិនថែមទេ។ អ្នកអាចនិយាយជាមួយខ្ញុំជាភាសាខ្មែរ ឬអង់គ្លេស។',
   location_en: 'Battambang, Cambodia',
   location_km: 'បាត់ដំបង កម្ពុជា',
   email: 'borennmorm@gmail.com',
@@ -46,7 +46,7 @@ export const services = [
     summary_en: 'One app that works on Android and iPhone. It can be for your staff or your customers.',
     summary_km: 'កម្មវិធីតែមួយ ប្រើបានទាំង Android និង iPhone។ អាចធ្វើសម្រាប់បុគ្គលិក ឬអតិថិជនរបស់អ្នក។',
     color: 'yellow',
-    published: true,
+    published: false,
   },
   {
     title_en: 'Websites',

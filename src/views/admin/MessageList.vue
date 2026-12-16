@@ -21,15 +21,15 @@ async function remove() {
 </script>
 
 <template>
-  <h1 class="mb-6 text-2xl font-bold">Messages</h1>
+  <h1 class="a-title mb-6">Messages</h1>
   <p v-if="!messages.length">No messages yet. When someone uses the contact form on your site, it shows up here.</p>
   <ul class="space-y-4">
-    <li v-for="m in messages" :key="m.id" class="rounded-md bg-white p-5" :class="!m.is_read && 'outline-2 outline-blue'">
+    <li v-for="m in messages" :key="m.id" class="border border-line bg-raised p-5" :class="!m.is_read && 'outline-2 outline-accent'">
       <div class="flex flex-wrap justify-between gap-x-5">
         <p><strong>{{ m.name }}</strong>, {{ m.contact }}</p>
-        <p class="text-[#52605c]">{{ when(m.created_at) }}</p>
+        <p class="text-dim">{{ when(m.created_at) }}</p>
       </div>
-      <p v-if="m.topic" class="text-[#52605c]">About: {{ m.topic }}</p>
+      <p v-if="m.topic" class="text-dim">About: {{ m.topic }}</p>
       <p class="mt-3 break-words whitespace-pre-line">{{ m.body }}</p>
       <div class="mt-4 flex gap-3">
         <button class="a-btn" @click="toggle(m)">{{ m.is_read ? 'Mark as new' : 'Mark as read' }}</button>

@@ -19,7 +19,7 @@ function link(value, label) {
 // web.facebook.com and m.facebook.com are special versions of the site. www works everywhere.
 function socialLink(value) {
   const out = link(value, 'Social media link')
-  if (out && !URL.canParse(out)) throw new Invalid('One of the social media links is not a valid address.')
+  if (out && !(URL.canParse(out) && new URL(out).hostname.includes('.'))) throw new Invalid('One of the social media links is not a valid address.')
   return out.replace(/^https?:\/\/(web|m)\.facebook\.com/i, 'https://www.facebook.com')
 }
 

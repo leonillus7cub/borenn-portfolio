@@ -4,6 +4,7 @@ import { Pause, Play, Send } from '@lucide/vue'
 import { pick, t } from '../lib/lang'
 import { motionOn, onScrollFrame, toggleMotion } from '../lib/motion'
 import HeroBackdrop from './HeroBackdrop.vue'
+import SocialIcons from './SocialIcons.vue'
 
 const props = defineProps({ profile: { type: Object, required: true } })
 
@@ -61,6 +62,7 @@ onScrollFrame(({ y, height }) => {
           <Send :size="16" aria-hidden="true" />{{ t('telegramCta') }}
         </a>
         <a href="#work" class="btn btn-line label">{{ t('seeWork') }}</a>
+        <SocialIcons :links="profile.links" />
       </div>
     </div>
 

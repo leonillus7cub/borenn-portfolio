@@ -23,9 +23,10 @@ async function login() {
 <template>
   <main class="grid min-h-screen place-items-center p-5">
     <form class="w-full max-w-sm space-y-5" @submit.prevent="login">
-      <h1 class="text-2xl font-bold">Log in to edit your site</h1>
+      <img src="/logo.svg" alt="" width="58" height="48" />
+      <h1 class="a-title">Log in to edit your site</h1>
       <label class="a-field">Password<input v-model="password" type="password" required autofocus autocomplete="current-password" /></label>
-      <p v-if="error" role="alert" class="font-semibold text-red">{{ error }}</p>
+      <p v-if="error" role="alert" class="font-semibold text-[#ff9d92]">{{ error }}</p>
       <button class="a-btn a-main w-full" :disabled="busy">Log in</button>
     </form>
   </main>

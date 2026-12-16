@@ -11,12 +11,12 @@ const colors = ['blue', 'yellow', 'red', 'white', 'green']
 
 <template>
   <form class="space-y-6" @submit.prevent="$emit('save', { ...form })">
-    <h1 class="text-2xl font-bold">{{ item.id ? 'Edit service' : 'Add service' }}</h1>
+    <h1 class="a-title">{{ item.id ? 'Edit service' : 'Add service' }}</h1>
     <div class="max-w-sm bg-ground text-paper" inert><ServiceCell :service="{ ...form, title_en: form.title_en || 'Service name' }" /></div>
     <fieldset>
       <legend class="font-semibold">Accent colour</legend>
       <div class="mt-2 flex flex-wrap gap-5">
-        <label v-for="c in colors" :key="c" class="flex min-h-11 cursor-pointer items-center gap-2 capitalize"><input v-model="form.color" type="radio" :value="c" class="size-5 accent-blue" />{{ c }}</label>
+        <label v-for="c in colors" :key="c" class="flex min-h-11 cursor-pointer items-center gap-2 capitalize"><input v-model="form.color" type="radio" :value="c" class="size-5 accent-accent" />{{ c }}</label>
       </div>
     </fieldset>
     <div class="a-pair">

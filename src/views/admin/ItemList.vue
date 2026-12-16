@@ -58,20 +58,20 @@ async function remove() {
   <component :is="isWork ? WorkForm : ServiceForm" v-if="editing" :item="editing" :saving="saving" @save="save" @cancel="editing = null" />
   <template v-else>
     <div class="mb-6 flex items-center justify-between gap-4">
-      <h1 class="text-2xl font-bold">{{ isWork ? 'Work' : 'Services' }}</h1>
+      <h1 class="a-title">{{ isWork ? 'Work' : 'Services' }}</h1>
       <button class="a-btn a-main" @click="editing = blank()"><Plus :size="18" aria-hidden="true" />Add {{ noun }}</button>
     </div>
     <p v-if="!items.length">Nothing here yet. Add your first {{ noun }} and it will show on your site.</p>
-    <ul class="divide-y divide-[#cfdad6] border-y border-[#cfdad6]">
+    <ul class="divide-y divide-line border-y border-line">
       <li v-for="(row, i) in items" :key="row.id" class="flex flex-wrap items-center gap-x-4 gap-y-3 py-3.5">
-        <img v-if="isWork && row.images[0]" :src="`/images/${row.images[0].key}`" alt="" class="h-14 w-20 rounded bg-wall object-cover object-top" />
-        <span v-else-if="isWork" class="h-14 w-20 rounded bg-wall"></span>
+        <img v-if="isWork && row.images[0]" :src="`/images/${row.images[0].key}`" alt="" class="h-14 w-20 bg-line object-cover object-top" />
+        <span v-else-if="isWork" class="h-14 w-20 bg-line"></span>
         <div class="min-w-48 flex-1">
           <p class="font-bold">{{ row.title_en }}</p>
-          <p lang="km">{{ row.title_km }}</p>
+          <p lang="km" class="text-dim">{{ row.title_km }}</p>
         </div>
         <label class="flex min-h-11 w-28 cursor-pointer items-center gap-2">
-          <input type="checkbox" class="size-5 accent-blue" :checked="!!row.published" @change="togglePublish(row)" />
+          <input type="checkbox" class="size-5 accent-accent" :checked="!!row.published" @change="togglePublish(row)" />
           {{ row.published ? 'On site' : 'Hidden' }}<span class="sr-only">, {{ row.title_en }}</span>
         </label>
         <div class="flex gap-1.5">

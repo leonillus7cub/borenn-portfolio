@@ -37,8 +37,8 @@ function move(i, by) {
 <template>
   <div>
     <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <li v-for="(img, i) in images" :key="img.key" class="rounded-md bg-white p-3">
-        <img :src="`/images/${img.key}`" :alt="img.alt" class="h-40 w-full rounded bg-wall object-contain" />
+      <li v-for="(img, i) in images" :key="img.key" class="border border-line bg-raised p-3">
+        <img :src="`/images/${img.key}`" :alt="img.alt" class="h-40 w-full bg-line object-contain" />
         <label class="a-field mt-2">Describe this image<input v-model="img.alt" maxlength="200" /></label>
         <div class="mt-2 flex gap-1.5">
           <template v-if="max > 1">
@@ -51,8 +51,8 @@ function move(i, by) {
     </ul>
     <label
       v-if="max === 1 || images.length < max"
-      class="mt-4 flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-[#8b9b96] p-4 text-center focus-within:outline-3 focus-within:outline-blue hover:border-blue"
-      :class="over && 'border-blue bg-white'"
+      class="mt-4 flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed border-[#686c75] p-4 text-center focus-within:outline-3 focus-within:outline-accent hover:border-accent"
+      :class="over && 'border-accent bg-raised'"
       @dragover.prevent="over = true"
       @dragleave="over = false"
       @drop.prevent="drop"

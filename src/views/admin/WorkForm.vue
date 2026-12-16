@@ -15,10 +15,10 @@ const submit = () =>
 
 <template>
   <form class="space-y-6" @submit.prevent="submit">
-    <h1 class="text-2xl font-bold">{{ item.id ? 'Edit work' : 'Add work' }}</h1>
+    <h1 class="a-title">{{ item.id ? 'Edit work' : 'Add work' }}</h1>
     <section>
       <h2 class="font-semibold">Images</h2>
-      <p class="mb-3 text-[#52605c]">The first image is the cover. Hide customer names and amounts before you upload.</p>
+      <p class="mb-3 text-dim">The first image is the cover. Hide customer names and amounts before you upload.</p>
       <ImagePicker v-model="form.images" v-model:busy="uploading" />
     </section>
     <div class="a-pair">
