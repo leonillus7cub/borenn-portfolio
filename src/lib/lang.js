@@ -1,4 +1,4 @@
-import { ref, watchEffect } from 'vue'
+import { ref, watch, watchEffect } from 'vue'
 
 const words = {
   services: ['Services', 'សេវាកម្ម'],
@@ -45,12 +45,22 @@ const words = {
   skip: ['Skip to content', 'រំលងទៅមាតិកា'],
 }
 
-const saved = localStorage.getItem('lang')
+// A shared link can ask for a language, like /?lang=km. It wins over the saved one.
+const asked = new URLSearchParams(location.search).get('lang')
+const saved = ['en', 'km'].includes(asked) ? asked : localStorage.getItem('lang')
 export const lang = ref(saved || (navigator.language.startsWith('km') ? 'km' : 'en'))
 
 watchEffect(() => {
   document.documentElement.lang = lang.value
   localStorage.setItem('lang', lang.value)
+})
+
+// Once the visitor picks a language, the address must not bring the old one back on refresh.
+watch(lang, () => {
+  const url = new URL(location.href)
+  if (!url.searchParams.has('lang')) return
+  url.searchParams.delete('lang')
+  history.replaceState(history.state, '', url)
 })
 
 export const t = (key) => words[key][lang.value === 'km' ? 1 : 0]

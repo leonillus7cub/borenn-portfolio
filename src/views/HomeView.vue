@@ -1,8 +1,9 @@
 <script setup>
-import { nextTick, onMounted } from 'vue'
+import { nextTick, onMounted, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { loadSite, site } from '../lib/site'
-import { t } from '../lib/lang'
+import { lang, t } from '../lib/lang'
+import { homeText } from '../lib/seoText'
 import AboutSection from '../components/AboutSection.vue'
 import ContactSection from '../components/ContactSection.vue'
 import HeroSection from '../components/HeroSection.vue'
@@ -12,8 +13,10 @@ import ServicesSection from '../components/ServicesSection.vue'
 import WorkSection from '../components/WorkSection.vue'
 
 const route = useRoute()
+watchEffect(() => {
+  document.title = homeText[lang.value].title
+})
 onMounted(async () => {
-  document.title = 'Morm Borenn, full-stack developer in Battambang'
   if (site.value) return
   await loadSite()
   await nextTick()

@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { allow, clearLimit, endSession, requireAdmin, samePassword, startSession } from './auth.js'
+import { hidePage, homePage, sitemap, workPage, writePage } from './seo.js'
 import { Invalid, cleanProfile, cleanService, cleanWork, text } from './validate.js'
 
 const app = new Hono()
@@ -223,5 +224,38 @@ admin.delete('/messages/:id', async (c) => {
 
 app.route('/api/admin', admin)
 app.all('/api/*', (c) => c.json({ error: 'Not found.' }, 404))
+
+/* ---------- pages ---------- */
+
+const PUBLISHED = 'SELECT * FROM works WHERE published = 1 ORDER BY sort, id'
+const originOf = (c) => new URL(c.req.url).origin
+
+app.get('/robots.txt', (c) => c.text(`User-agent: *\nAllow: /\n\nSitemap: ${originOf(c)}/sitemap.xml\n`))
+
+app.get('/sitemap.xml', async (c) => c.body(sitemap(originOf(c), await all(c, PUBLISHED)), 200, { 'Content-Type': 'application/xml; charset=utf-8' }))
+
+// Every page is the same Vue app. Only the tags in <head> and the status code differ.
+app.get('*', async (c) => {
+  const origin = originOf(c)
+  const { pathname } = new URL(c.req.url)
+  const lang = c.req.query('lang') === 'km' ? 'km' : 'en'
+  const shell = await c.env.ASSETS.fetch(new Request(`${origin}/`))
+  const html = (status) => new Response(shell.body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' } })
+
+  if (pathname.startsWith('/admin')) return hidePage(html(200))
+  try {
+    if (pathname === '/') {
+      const [profile, works] = await Promise.all([readProfile(c), all(c, PUBLISHED)])
+      return writePage(html(200), homePage({ origin, lang, profile, works }), origin, lang)
+    }
+    const slug = pathname.match(/^\/work\/([^/]+)\/?$/)?.[1]
+    const row = slug && (await c.env.DB.prepare('SELECT * FROM works WHERE slug = ? AND published = 1').bind(slug).first())
+    if (row) return writePage(html(200), workPage({ origin, lang, work: workOut(row) }), origin, lang)
+  } catch (err) {
+    console.error(err) // the page still works without its preview tags
+    return html(200)
+  }
+  return hidePage(html(404))
+})
 
 export default app
