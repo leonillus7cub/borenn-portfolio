@@ -1,7 +1,7 @@
 import { ref } from 'vue'
 
 // Calm space music that the browser plays from this code, so there is no audio file to download and no licence to pay for.
-// It starts silent on every visit. Browsers only allow sound after a click, and a client may be in a meeting.
+// It starts by itself as soon as the browser allows sound, unless the visitor turned it off before.
 export const musicOn = ref(false)
 
 const BAR = 9 // seconds each chord lasts
@@ -92,6 +92,7 @@ export function playBar(ctx, rig, bar, at) {
 }
 
 let ctx, rig, timer, resting
+let armed = false
 let bar = 0
 let next = 0
 
@@ -109,19 +110,54 @@ function fade(to, seconds) {
   gain.setTargetAtTime(to, ctx.currentTime, seconds / 3)
 }
 
+function prepare() {
+  if (ctx) return
+  ctx = new AudioContext()
+  rig = buildRig(ctx)
+  next = ctx.currentTime + 0.1
+  document.addEventListener('visibilitychange', () => {
+    if (musicOn.value) document.hidden ? ctx.suspend() : ctx.resume()
+  })
+}
+
+// For the buttons: plays or stops, and remembers the choice for the next visit.
+export function chooseMusic(on) {
+  localStorage.setItem('music', on ? 'on' : 'off')
+  disarm()
+  setMusic(on)
+}
+
+// Most browsers block sound until the visitor clicks, taps or presses a key. Some allow it at once on sites people visit often.
+// So try straight away, and also listen for the first click anywhere on the page.
+const GESTURES = ['pointerup', 'click', 'keydown']
+export function autoMusic() {
+  if (armed || musicOn.value || localStorage.getItem('music') === 'off') return
+  armed = true
+  for (const g of GESTURES) addEventListener(g, firstTouch, true)
+  prepare()
+  ctx.onstatechange = () => {
+    if (!armed || ctx.state !== 'running' || document.hidden) return
+    disarm()
+    setMusic(true)
+  }
+}
+function firstTouch(e) {
+  if (e.target.closest?.('[data-music]')) return // that button decides for itself
+  if (navigator.userActivation && !navigator.userActivation.isActive) return // Escape, for example, does not count
+  disarm()
+  setMusic(true)
+}
+export function disarm() {
+  armed = false
+  for (const g of GESTURES) removeEventListener(g, firstTouch, true)
+}
+
 export function setMusic(on) {
   if (on === musicOn.value) return
   musicOn.value = on
   clearTimeout(resting)
   if (on) {
-    if (!ctx) {
-      ctx = new AudioContext()
-      rig = buildRig(ctx)
-      next = ctx.currentTime + 0.1
-      document.addEventListener('visibilitychange', () => {
-        if (musicOn.value) document.hidden ? ctx.suspend() : ctx.resume()
-      })
-    }
+    prepare()
     ctx.resume()
     fill()
     timer = setInterval(fill, 500)

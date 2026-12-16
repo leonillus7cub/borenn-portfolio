@@ -41,6 +41,7 @@ const words = {
   music: ['Music', 'តន្ត្រី'],
   playMusic: ['Play music', 'ចាក់តន្ត្រី'],
   stopMusic: ['Stop music', 'បិទតន្ត្រី'],
+  loading: ['Loading', 'កំពុងផ្ទុក'],
   skip: ['Skip to content', 'រំលងទៅមាតិកា'],
 }
 
