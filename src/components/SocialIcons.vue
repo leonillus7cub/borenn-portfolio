@@ -1,11 +1,14 @@
 <script setup>
 import { computed } from 'vue'
 import { Link } from '@lucide/vue'
-import { social } from '../lib/social'
+import { gmail, social, telegram } from '../lib/social'
 import { icons } from '../lib/socialIcons'
 
-const props = defineProps({ links: { type: Array, default: () => [] } })
-const list = computed(() => props.links.map(social))
+const props = defineProps({ profile: { type: Object, required: true } })
+const list = computed(() => {
+  const { telegram: user, links = [], email } = props.profile
+  return [user && telegram(user), ...links.map(social), email && gmail(email)].filter(Boolean)
+})
 </script>
 
 <template>

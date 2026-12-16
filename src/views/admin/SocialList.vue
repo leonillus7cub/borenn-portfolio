@@ -59,7 +59,7 @@ function remove() {
 
 <template>
   <h1 class="a-title">Social media</h1>
-  <p class="mt-2 text-dim">These show at the top of your site and in the contact section. Your Telegram, phone and email are in Profile.</p>
+  <p class="mt-2 text-dim">These show at the top of your site and in the contact section. Telegram and Gmail show there too. Change those in Profile.</p>
 
   <form v-if="links.length < MAX || editing >= 0" class="mt-7 flex flex-wrap items-end gap-3" @submit.prevent="submit">
     <label class="a-field min-w-0 flex-[1_1_18rem]">

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onUnmounted, ref, watch } from 'vue'
-import { Pause, Play, Send } from '@lucide/vue'
+import { Pause, Play } from '@lucide/vue'
 import { fullName, pick, t } from '../lib/lang'
 import { motionOn, onScrollFrame, toggleMotion } from '../lib/motion'
 import HeroBackdrop from './HeroBackdrop.vue'
@@ -78,11 +78,8 @@ onScrollFrame(({ y, height }) => {
       <h1 class="title pitch-title">{{ pick(profile, 'headline') }}</h1>
       <p class="mt-5 text-dim">{{ pick(profile, 'intro') }}</p>
       <div class="mt-7 flex flex-wrap gap-3">
-        <a v-if="profile.telegram" class="btn label" :href="`https://t.me/${profile.telegram}`" target="_blank" rel="noopener">
-          <Send :size="16" aria-hidden="true" />{{ t('telegramCta') }}
-        </a>
-        <a href="#work" class="btn btn-line label">{{ t('seeWork') }}</a>
-        <SocialIcons :links="profile.links" />
+        <a href="#work" class="btn label">{{ t('seeWork') }}</a>
+        <SocialIcons :profile="profile" />
       </div>
     </div>
 

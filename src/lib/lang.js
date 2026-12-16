@@ -5,7 +5,6 @@ const words = {
   work: ['Work', 'ស្នាដៃ'],
   about: ['About', 'អំពីខ្ញុំ'],
   contact: ['Contact', 'ទំនាក់ទំនង'],
-  telegramCta: ['Message me on Telegram', 'ផ្ញើសារតាមតេឡេក្រាម'],
   seeWork: ['See my work', 'មើលស្នាដៃ'],
   servicesTitle: ['What I do', 'អ្វីដែលខ្ញុំធ្វើ'],
   ask: ['Ask about this', 'សួរអំពីសេវានេះ'],
