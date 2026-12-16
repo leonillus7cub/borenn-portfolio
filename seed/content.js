@@ -25,9 +25,11 @@ export const profile = {
   telegram: 'benn369',
   links: ['https://www.facebook.com/mormborenn'],
   history: [
-    { years: '2026 to now', place: 'Independent', role_en: 'Freelance full-stack developer', role_km: 'អ្នកអភិវឌ្ឍន៍ហ្វូលស្តាកឯករាជ្យ' },
-    { years: '2025', place: 'Ambel Cash Loan', role_en: 'Mobile developer', role_km: 'អ្នកអភិវឌ្ឍន៍កម្មវិធីទូរស័ព្ទ' },
+    { years: 'May 2026 to now', place: 'Independent', role_en: 'Freelance full-stack developer', role_km: 'អ្នកអភិវឌ្ឍន៍ហ្វូលស្តាកឯករាជ្យ' },
+    { years: 'Nov 2025 to Apr 2026', place: 'KYN Co., Ltd.', role_en: 'IT support', role_km: 'ផ្នែកជំនួយព័ត៌មានវិទ្យា' },
+    { years: 'Feb to Aug 2025', place: 'Ambel Cash Loan', role_en: 'Junior frontend developer', role_km: 'អ្នកអភិវឌ្ឍន៍ Frontend កម្រិតដំបូង' },
     { years: '2024 to 2025', place: 'National University of Battambang', role_en: 'Mobile developer intern', role_km: 'អ្នកហាត់ការអភិវឌ្ឍន៍កម្មវិធីទូរស័ព្ទ' },
+    { years: 'Jun 2023 to 2024', place: 'Chenda Printing Shop', role_en: 'Designer and customer service', role_km: 'អ្នករចនា និងសេវាអតិថិជន' },
     { years: '2021 to 2025', place: 'National University of Battambang', role_en: 'Bachelor of Information Technology', role_km: 'បរិញ្ញាបត្រ បច្ចេកវិទ្យាព័ត៌មាន' },
   ],
 }

@@ -24,7 +24,7 @@ defineProps({ profile: { type: Object, required: true } })
 </template>
 
 <style scoped>
-.row { flex: 1; display: grid; grid-template-columns: 8.5rem 1fr; align-content: center; gap: 1rem; padding-block: 1.75rem; }
+.row { flex: 1; display: grid; grid-template-columns: 11.5rem 1fr; align-content: center; gap: 1rem; padding-block: 1.75rem; }
 .row + .row { border-top: 1px solid var(--color-line); }
 @media (max-width: 479px) { .row { grid-template-columns: 1fr; gap: 0.35rem; } }
 </style>
