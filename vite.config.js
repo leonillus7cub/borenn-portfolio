@@ -4,5 +4,6 @@ import tailwindcss from '@tailwindcss/vite'
 import { cloudflare } from '@cloudflare/vite-plugin'
 
 export default defineConfig({
-  plugins: [vue(), tailwindcss(), cloudflare()],
+  // On Vercel, vercel/server.js runs the worker instead.
+  plugins: [vue(), tailwindcss(), process.env.HOST_TARGET !== 'vercel' && cloudflare()],
 })

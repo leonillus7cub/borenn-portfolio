@@ -109,18 +109,16 @@ function tags(page, origin, lang) {
 const plain = (page) =>
   `<noscript><h1>${escape(page.heading)}</h1><p>${escape(page.description)}</p><ul>${page.list.map((l) => `<li><a href="${escape(l.href)}">${escape(l.text)}</a></li>`).join('')}</ul></noscript>`
 
-export function writePage(html, page, origin, lang) {
-  return new HTMLRewriter()
-    .on('html', { element: (e) => void e.setAttribute('lang', lang) })
-    .on('title', { element: (e) => void e.setInnerContent(page.title) })
-    .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', page.description) })
-    .on('head', { element: (e) => void e.append(`  ${tags(page, origin, lang)}\n  `, { html: true }) })
-    .on('body', { element: (e) => void e.append(plain(page), { html: true }) })
-    .transform(html)
-}
+// `html` is the built index.html. The functions in replace() keep a $ in the text from being read as a command.
+export const writePage = (html, page, origin, lang) =>
+  html
+    .replace('<html lang="en">', `<html lang="${lang}">`)
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escape(page.title)}</title>`)
+    .replace(/<meta name="description"[^>]*>/, () => meta('name', 'description', page.description))
+    .replace('</head>', () => `  ${tags(page, origin, lang)}\n  </head>`)
+    .replace('</body>', () => `${plain(page)}</body>`)
 
-export const hidePage = (html) =>
-  new HTMLRewriter().on('head', { element: (e) => void e.append('<meta name="robots" content="noindex" />', { html: true }) }).transform(html)
+export const hidePage = (html) => html.replace('</head>', '<meta name="robots" content="noindex" /></head>')
 
 export function sitemap(origin, works) {
   const paths = ['/', ...works.map((w) => `/work/${w.slug}`)]

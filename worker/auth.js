@@ -54,7 +54,7 @@ export async function requireAdmin(c, next) {
 
 // Counts one attempt. Returns false once `max` is passed within the window.
 export async function allow(c, name, max, windowSeconds) {
-  const ip = c.req.header('cf-connecting-ip') || 'local'
+  const ip = c.env.CLIENT_IP || c.req.header('cf-connecting-ip') || 'local'
   const key = `${name}:${await sha256(ip)}`
   const row = await c.env.DB.prepare(
     `INSERT INTO rate_limits (key, count, reset_at) VALUES (?1, 1, ?2)
@@ -69,6 +69,6 @@ export async function allow(c, name, max, windowSeconds) {
 }
 
 export async function clearLimit(c, name) {
-  const ip = c.req.header('cf-connecting-ip') || 'local'
+  const ip = c.env.CLIENT_IP || c.req.header('cf-connecting-ip') || 'local'
   await c.env.DB.prepare('DELETE FROM rate_limits WHERE key = ?').bind(`${name}:${await sha256(ip)}`).run()
 }

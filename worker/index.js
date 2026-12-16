@@ -4,7 +4,7 @@ import { hidePage, homePage, sitemap, workPage, writePage } from './seo.js'
 import { Invalid, cleanProfile, cleanService, cleanWork, text } from './validate.js'
 
 const app = new Hono()
-const MAX_IMAGE = 5 * 1024 * 1024
+const MAX_IMAGE = 4 * 1024 * 1024 // Vercel refuses requests over 4.5 MB
 
 app.onError((err, c) => {
   if (err instanceof Invalid) return c.json({ error: err.message }, 400)
@@ -132,10 +132,10 @@ function imageType(b) {
 
 admin.post('/images', async (c) => {
   if (Number(c.req.header('content-length')) > MAX_IMAGE) {
-    return c.json({ error: 'That image is over 5 MB. Choose a smaller one.' }, 413)
+    return c.json({ error: 'That image is over 4 MB. Choose a smaller one.' }, 413)
   }
   const bytes = await c.req.arrayBuffer()
-  if (bytes.byteLength > MAX_IMAGE) return c.json({ error: 'That image is over 5 MB. Choose a smaller one.' }, 413)
+  if (bytes.byteLength > MAX_IMAGE) return c.json({ error: 'That image is over 4 MB. Choose a smaller one.' }, 413)
   const type = imageType(new Uint8Array(bytes, 0, Math.min(16, bytes.byteLength)))
   if (!type) return c.json({ error: 'Use a JPG, PNG or WebP image.' }, 415)
   const key = `${crypto.randomUUID()}.${type[0]}`
@@ -228,7 +228,8 @@ app.all('/api/*', (c) => c.json({ error: 'Not found.' }, 404))
 /* ---------- pages ---------- */
 
 const PUBLISHED = 'SELECT * FROM works WHERE published = 1 ORDER BY sort, id'
-const originOf = (c) => new URL(c.req.url).origin
+// A host can have several addresses. SITE_URL names the main one, so search engines do not see copies.
+const originOf = (c) => c.env.SITE_URL || new URL(c.req.url).origin
 
 app.get('/robots.txt', (c) => c.text(`User-agent: *\nAllow: /\n\nSitemap: ${originOf(c)}/sitemap.xml\n`))
 
@@ -239,23 +240,23 @@ app.get('*', async (c) => {
   const origin = originOf(c)
   const { pathname } = new URL(c.req.url)
   const lang = c.req.query('lang') === 'km' ? 'km' : 'en'
-  const shell = await c.env.ASSETS.fetch(new Request(`${origin}/`))
-  const html = (status) => new Response(shell.body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' } })
+  const shell = await (await c.env.ASSETS.fetch(new Request(new URL('/', c.req.url)))).text()
+  const send = (html, status = 200) => c.html(html, status, { 'Cache-Control': 'no-cache' })
 
-  if (pathname.startsWith('/admin')) return hidePage(html(200))
+  if (pathname.startsWith('/admin')) return send(hidePage(shell))
   try {
     if (pathname === '/') {
       const [profile, works] = await Promise.all([readProfile(c), all(c, PUBLISHED)])
-      return writePage(html(200), homePage({ origin, lang, profile, works }), origin, lang)
+      return send(writePage(shell, homePage({ origin, lang, profile, works }), origin, lang))
     }
     const slug = pathname.match(/^\/work\/([^/]+)\/?$/)?.[1]
     const row = slug && (await c.env.DB.prepare('SELECT * FROM works WHERE slug = ? AND published = 1').bind(slug).first())
-    if (row) return writePage(html(200), workPage({ origin, lang, work: workOut(row) }), origin, lang)
+    if (row) return send(writePage(shell, workPage({ origin, lang, work: workOut(row) }), origin, lang))
   } catch (err) {
     console.error(err) // the page still works without its preview tags
-    return html(200)
+    return send(shell)
   }
-  return hidePage(html(404))
+  return send(hidePage(shell), 404)
 })
 
 export default app
