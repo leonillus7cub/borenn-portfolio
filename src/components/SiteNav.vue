@@ -8,7 +8,7 @@ const links = ['services', 'work', 'about', 'contact']
 <template>
   <header class="nav label">
     <RouterLink to="/" class="cell brand" aria-label="Borenn, home">
-      <img src="/icon-192.png" alt="" width="26" height="26" />
+      <img src="/logo.svg" alt="" width="35" height="30" />
     </RouterLink>
     <nav class="hidden flex-1 items-stretch pl-2 md:flex">
       <RouterLink v-for="l in links" :key="l" :to="`/#${l}`" class="flex items-center px-4 text-dim hover:text-paper">{{ t(l) }}</RouterLink>
