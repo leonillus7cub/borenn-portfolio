@@ -6,7 +6,7 @@ const phone = (file, alt) => img(file, alt, 567, 1212)
 
 export const profile = {
   name: 'Morm Borenn',
-  photo: img('portrait', 'Morm Borenn in a black suit and tie', 820, 1028),
+  photo: img('portrait', 'Morm Borenn in a navy hoodie with arms crossed', 1122, 1372),
   headline_en: 'I build the software that runs your shop.',
   headline_km: 'ខ្ញុំបង្កើតប្រព័ន្ធ សម្រាប់អាជីវកម្មរបស់អ្នក',
   intro_en:

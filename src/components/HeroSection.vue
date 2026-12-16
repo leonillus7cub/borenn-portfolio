@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { Pause, Play, Send } from '@lucide/vue'
 import { pick, t } from '../lib/lang'
 import { motionOn, onScrollFrame, toggleMotion } from '../lib/motion'
-import OrbitLines from './OrbitLines.vue'
+import HeroBackdrop from './HeroBackdrop.vue'
 
 const props = defineProps({ profile: { type: Object, required: true } })
 
@@ -28,7 +28,7 @@ onScrollFrame(({ y, height }) => {
 
 <template>
   <section id="main" class="hero edge" :style="{ '--letters': letters }">
-    <div class="backdrop" aria-hidden="true"><OrbitLines /></div>
+    <HeroBackdrop />
     <p class="name" aria-hidden="true">
       <span ref="left">{{ words[0] }}</span><span ref="right">{{ words[1] }}</span>
     </p>
@@ -70,7 +70,7 @@ onScrollFrame(({ y, height }) => {
 </template>
 
 <style scoped>
-.hero { --gap: 19vw; --stand: 42.5%; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1fr 24rem; align-items: end; gap: 2rem;
+.hero { --gap: 19vw; --stand: 43.4%; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1fr 24rem; align-items: end; gap: 2rem;
   min-height: max(38rem, min(calc(100svh - var(--nav)), 56rem)); padding-bottom: 3rem; }
 
 /* Letter width is about 0.93em at this stretch, so the name always fills the row. */
@@ -78,9 +78,7 @@ onScrollFrame(({ y, height }) => {
   font-family: var(--font-display); font-stretch: 125%; font-weight: 760; line-height: 0.8; letter-spacing: -0.03em; font-size: calc((100vw - 2 * var(--edge) - var(--gap)) / (var(--letters) * 0.93)); }
 .name span { display: block; }
 
-.figure { position: absolute; z-index: -1; left: var(--stand); bottom: 0; height: 85%; aspect-ratio: 820 / 1028; translate: -50% 0; }
-.backdrop { position: absolute; z-index: -1; inset: 0; background: radial-gradient(42rem 34rem at var(--stand) 46%, #3d4452, transparent); mask-image: linear-gradient(#000 42%, transparent 68%); }
-.backdrop > :deep(.orbits) { position: absolute; left: var(--stand); top: 34%; width: 88rem; height: 88rem; margin: -44rem 0 0 -44rem; max-width: none; }
+.figure { position: absolute; z-index: -1; left: var(--stand); bottom: 0; height: 85%; aspect-ratio: 1122 / 1372; translate: -50% 0; }
 .person, .person img { position: relative; height: 100%; width: 100%; }
 
 .facts { display: grid; gap: 1.1rem; max-width: 12.5rem; }
@@ -92,10 +90,8 @@ html[lang='km'] .pitch-title { font-size: clamp(1.45rem, 2vw, 1.8rem); }
 @media (max-width: 1023px) {
   .hero { --gap: 4vw; --stand: 50%; display: block; min-height: 0; padding-block: 4.75rem 2.5rem; }
   .name { position: relative; inset: auto; }
-  .backdrop { background: radial-gradient(22rem 24rem at 50% 32%, #3d4452, transparent); }
-  .backdrop > :deep(.orbits) { top: 30%; width: 50rem; height: 50rem; margin: -25rem 0 0 -25rem; }
   .figure { position: relative; left: 50%; height: auto; width: min(80vw, 27rem); margin-top: -0.3rem; }
-  .figure::after { content: ''; position: absolute; inset: 70% -20% 0; background: linear-gradient(transparent, var(--color-ground)); }
+  .person { mask-image: linear-gradient(#000 62%, transparent 96%); }
   .pitch { position: relative; margin-top: -4.5rem; }
   .pitch-title { font-size: clamp(1.75rem, 7.2vw, 2.4rem); }
   html[lang='km'] .pitch-title { font-size: clamp(1.45rem, 6vw, 2rem); }
