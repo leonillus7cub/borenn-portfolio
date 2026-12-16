@@ -36,7 +36,6 @@ const words = {
   retry: ['Try again', 'ព្យាយាមម្ដងទៀត'],
   notFound: ['There’s no page here', 'គ្មានទំព័រនៅទីនេះទេ'],
   home: ['Go to the home page', 'ទៅទំព័រដើម'],
-  tools: ['Tools I work with', 'ឧបករណ៍ដែលខ្ញុំប្រើ'],
   pauseMotion: ['Pause animation', 'ផ្អាកចលនា'],
   playMotion: ['Play animation', 'បើកចលនា'],
   skip: ['Skip to content', 'រំលងទៅមាតិកា'],
