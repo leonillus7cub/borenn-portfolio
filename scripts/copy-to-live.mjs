@@ -25,8 +25,10 @@ for (const table of tables) {
 const rows = Object.fromEntries(tables.map((table) => [table, local.prepare(`SELECT * FROM ${table}`).all()]))
 const keys = [...new Set(JSON.stringify(rows).match(/[0-9a-f-]{36}\.(?:webp|png|jpg|jpeg)/g))]
 const images = imageStore(blob)
+// Listing, not reading: reading a missing file makes the store remember "not found" for a while.
+const sent = new Set((await blob.list({ prefix: 'images/' })).blobs.map((b) => b.pathname))
 for (const key of keys) {
-  if (await images.get(key)) continue // already sent by a run that stopped halfway
+  if (sent.has(`images/${key}`)) continue // already sent by a run that stopped halfway
   const res = await fetch(`${LOCAL}/images/${key}`)
   if (!res.ok) throw new Error(`Could not read ${key} from ${LOCAL}`)
   await images.put(key, Buffer.from(await res.arrayBuffer()), { httpMetadata: { contentType: res.headers.get('content-type') } })
