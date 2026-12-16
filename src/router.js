@@ -1,6 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from './views/HomeView.vue'
 
+// The menu adds #work or #about to the address. A refresh should start at the top again, so drop it then.
+// A link that someone shares, like /#about, is not a refresh and still opens at that section.
+if (location.pathname === '/' && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  history.replaceState(null, '', location.pathname + location.search)
+}
+
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
