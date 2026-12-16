@@ -36,6 +36,7 @@ for (const s of services) await call('POST', '/api/admin/services', s)
 for (const w of works) {
   const images = []
   for (const i of w.images) images.push(await upload(i))
-  await call('POST', '/api/admin/works', { ...w, images })
+  const cover = w.cover ? await upload(w.cover) : null
+  await call('POST', '/api/admin/works', { ...w, images, cover })
 }
 console.log(`Added your profile, ${services.length} services and ${works.length} works.`)

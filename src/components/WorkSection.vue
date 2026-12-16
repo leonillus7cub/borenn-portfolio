@@ -16,7 +16,7 @@ const colors = ['#7aa5ff', '#4cc38a', '#b5cc45', '#35c2b4', '#e8b04a']
         <p class="label edge flex justify-between gap-4 py-3 text-dim"><span>{{ w.client }}</span><span>{{ w.year }}</span></p>
         <div class="relative">
           <span v-if="w.wip" class="wip label absolute bottom-4 left-4 z-10">{{ t('wip') }}</span>
-          <WorkCover :images="w.images" />
+          <WorkCover :images="w.images" :cover="w.cover" />
         </div>
         <div class="edge pt-7 pb-8">
           <h3 class="title text-3xl">{{ pick(w, 'title') }}</h3>

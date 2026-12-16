@@ -64,6 +64,7 @@ export function cleanWork(b) {
     result_km: text(b.result_km, 500, 'Khmer result'),
     link: link(b.link, 'Link'),
     stack: JSON.stringify((b.stack || []).slice(0, 15).map((s) => text(s, 40, 'Technology')).filter(Boolean)),
+    cover: b.cover ? JSON.stringify(image(b.cover)) : '',
     images: JSON.stringify((b.images || []).slice(0, 12).map(image)),
     wip: b.wip ? 1 : 0,
     published: b.published ? 1 : 0,

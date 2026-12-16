@@ -25,7 +25,18 @@ app.use('/api/*', async (c, next) => {
   await next()
 })
 
-const workOut = (w) => ({ ...w, stack: JSON.parse(w.stack), images: JSON.parse(w.images) })
+const workOut = (w) => ({
+  ...w,
+  stack: JSON.parse(w.stack),
+  images: JSON.parse(w.images),
+  cover: w.cover ? JSON.parse(w.cover) : null,
+})
+
+function attached(row) {
+  const images = JSON.parse(row?.images || '[]')
+  const cover = row?.cover ? JSON.parse(row.cover) : null
+  return cover ? [...images, cover] : images
+}
 const all = async (c, sql) => (await c.env.DB.prepare(sql).all()).results
 const readProfile = async (c) => {
   const row = await c.env.DB.prepare('SELECT data FROM profile WHERE id = 1').first()
@@ -182,7 +193,7 @@ function crud(table, clean, out = (row) => row) {
     )
       .bind(...Object.values(row), id)
       .first()
-    if (row.images) await dropImages(c, JSON.parse(before.images), JSON.parse(row.images))
+    if (row.images || row.cover !== undefined) await dropImages(c, attached(before), attached(row))
     return c.json(out(saved))
   })
 
@@ -190,7 +201,7 @@ function crud(table, clean, out = (row) => row) {
     const gone = await c.env.DB.prepare(`DELETE FROM ${table} WHERE id = ? RETURNING *`)
       .bind(Number(c.req.param('id')))
       .first()
-    if (gone?.images) await dropImages(c, JSON.parse(gone.images), [])
+    if (gone?.images || gone?.cover) await dropImages(c, attached(gone), [])
     return c.json({ ok: true })
   })
 }

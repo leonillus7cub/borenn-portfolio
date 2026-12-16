@@ -17,7 +17,7 @@ const saving = ref(false)
 
 const blank = () =>
   isWork.value
-    ? { title_en: '', title_km: '', slug: '', client: '', year: String(new Date().getFullYear()), summary_en: '', summary_km: '', result_en: '', result_km: '', link: '', stack: [], images: [], wip: 0, published: 1 }
+    ? { title_en: '', title_km: '', slug: '', client: '', year: String(new Date().getFullYear()), summary_en: '', summary_km: '', result_en: '', result_km: '', link: '', stack: [], cover: null, images: [], wip: 0, published: 1 }
     : { title_en: '', title_km: '', summary_en: '', summary_km: '', price_en: '', price_km: '', color: 'blue', published: 1 }
 
 async function save(row) {
@@ -64,7 +64,7 @@ async function remove() {
     <p v-if="!items.length">Nothing here yet. Add your first {{ noun }} and it will show on your site.</p>
     <ul class="divide-y divide-line border-y border-line">
       <li v-for="(row, i) in items" :key="row.id" class="flex flex-wrap items-center gap-x-4 gap-y-3 py-3.5">
-        <img v-if="isWork && row.images[0]" :src="`/images/${row.images[0].key}`" alt="" class="h-14 w-20 bg-line object-cover object-top" />
+        <img v-if="isWork && (row.cover || row.images[0])" :src="`/images/${(row.cover || row.images[0]).key}`" alt="" class="h-14 w-20 bg-line object-cover" />
         <span v-else-if="isWork" class="h-14 w-20 bg-line"></span>
         <div class="min-w-48 flex-1">
           <p class="font-bold">{{ row.title_en }}</p>

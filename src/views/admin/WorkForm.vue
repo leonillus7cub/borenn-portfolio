@@ -5,20 +5,33 @@ import ImagePicker from './ImagePicker.vue'
 
 const props = defineProps({ item: { type: Object, required: true }, saving: Boolean })
 const emit = defineEmits(['save', 'cancel'])
-const form = reactive({ ...props.item, images: props.item.images.map((i) => ({ ...i })) })
+const form = reactive({
+  ...props.item,
+  images: props.item.images.map((i) => ({ ...i })),
+  cover: props.item.cover ? [{ ...props.item.cover }] : [],
+})
 const stack = ref(props.item.stack.join(', '))
 const uploading = ref(false)
 
 const submit = () =>
-  emit('save', { ...form, stack: stack.value.split(',').map((s) => s.trim()).filter(Boolean) })
+  emit('save', {
+    ...form,
+    cover: form.cover[0] || null,
+    stack: stack.value.split(',').map((s) => s.trim()).filter(Boolean),
+  })
 </script>
 
 <template>
   <form class="space-y-6" @submit.prevent="submit">
     <h1 class="a-title">{{ item.id ? 'Edit work' : 'Add work' }}</h1>
     <section>
-      <h2 class="font-semibold">Images</h2>
-      <p class="mb-3 text-dim">The first image is the cover. Hide customer names and amounts before you upload.</p>
+      <h2 class="font-semibold">Thumbnail</h2>
+      <p class="mb-3 text-dim">This is the picture on the work list.</p>
+      <ImagePicker v-model="form.cover" v-model:busy="uploading" :max="1" />
+    </section>
+    <section>
+      <h2 class="font-semibold">Screenshots</h2>
+      <p class="mb-3 text-dim">These stay on the project page. Hide customer names and amounts before you upload.</p>
       <ImagePicker v-model="form.images" v-model:busy="uploading" />
     </section>
     <div class="a-pair">
